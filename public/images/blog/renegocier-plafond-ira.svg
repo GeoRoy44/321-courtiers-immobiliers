@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='360' viewBox='0 0 800 360' role='img' aria-labelledby='t d'>
+<title id='t'>Plafond de l’indemnité de remboursement anticipé</title>
+<desc id='d'>Exemple fictif : avec 150 000 euros restant dus et un taux moyen de 3 %, six mois d’intérêts donnent 2 250 euros et 3 % du capital restant dû donnent 4 500 euros. Le plafond est le plus faible des deux.</desc>
+<rect width='800' height='360' rx='18' fill='#f7f5f0'/>
+<text x='60' y='52' font-family='Manrope, Arial, sans-serif' font-size='24' font-weight='800' fill='#102a43'>Deux plafonds, le plus faible s’applique</text>
+<text x='60' y='100' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#43525f'>6 mois d’intérêts sur le capital remboursé</text>
+<rect x='60' y='110' width='225' height='40' rx='8' fill='#87b9d8' stroke='#1d5d8f' stroke-width='3'/>
+<text x='300' y='138' font-family='Manrope, Arial, sans-serif' font-size='20' font-weight='800' fill='#102a43'>2 250 €</text>
+<text x='60' y='190' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#43525f'>3 % du capital restant dû</text>
+<rect x='60' y='200' width='450' height='40' rx='8' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='525' y='228' font-family='Manrope, Arial, sans-serif' font-size='20' font-weight='800' fill='#102a43'>4 500 €</text>
+<rect x='60' y='262' width='480' height='44' rx='22' fill='#102a43'/>
+<text x='300' y='291' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='18' font-weight='700' fill='#ffffff'>Plafond applicable : le plus faible des deux</text>
+<text x='60' y='338' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#43525f'>Exemple fictif : 150 000 € restant dû, taux moyen de 3 %</text>
+</svg>

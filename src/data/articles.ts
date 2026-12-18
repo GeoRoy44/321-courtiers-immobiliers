@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Renégocier un prêt immobilier : quand faire appel à un courtier ?',
+    seoTitle: 'Renégocier son prêt immobilier : banque ou courtier ?',
+    href: '/blog/renegocier-pret-immobilier/',
+    category: 'Comparer les options',
+    description: 'Renégocier un prêt immobilier : conditions, frais, avenant et indemnités. Banque ou courtier : comment décider sans payer trop tôt.',
+    date: '2026-12-18',
+  },
+  {
     title: 'Prix d’un courtier immobilier : honoraires, commission et frais de courtage',
     seoTitle: 'Prix d’un courtier immobilier : honoraires et commission',
     href: '/blog/prix-courtier-immobilier/',

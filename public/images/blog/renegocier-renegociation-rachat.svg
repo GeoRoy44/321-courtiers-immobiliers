@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='360' viewBox='0 0 800 360' role='img' aria-labelledby='t d'>
+<title id='t'>Renégociation ou rachat de prêt immobilier</title>
+<desc id='d'>Deux chemins à partir du prêt actuel : la renégociation avec la même banque par avenant, ou le rachat par une autre banque avec un nouveau prêt, des indemnités de remboursement anticipé et des frais de garantie.</desc>
+<rect width='800' height='360' rx='18' fill='#f7f5f0'/>
+<rect x='40' y='135' width='190' height='90' rx='16' fill='#102a43'/>
+<text x='135' y='174' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#ffffff'>Votre prêt</text>
+<text x='135' y='202' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#ffffff'>actuel</text>
+<line x1='230' y1='170' x2='326' y2='105' stroke='#1d5d8f' stroke-width='4'/>
+<circle cx='330' cy='103' r='7' fill='#1d5d8f'/>
+<line x1='230' y1='190' x2='326' y2='255' stroke='#1d5d8f' stroke-width='4'/>
+<circle cx='330' cy='257' r='7' fill='#1d5d8f'/>
+<rect x='340' y='45' width='420' height='115' rx='16' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='360' y='85' font-family='Manrope, Arial, sans-serif' font-size='24' font-weight='800' fill='#102a43'>Renégociation</text>
+<text x='360' y='115' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#43525f'>Même banque, par un avenant au contrat</text>
+<text x='360' y='142' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#43525f'>Pas d’indemnité de remboursement anticipé</text>
+<rect x='340' y='200' width='420' height='115' rx='16' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='360' y='240' font-family='Manrope, Arial, sans-serif' font-size='24' font-weight='800' fill='#102a43'>Rachat</text>
+<text x='360' y='270' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#43525f'>Autre banque, nouveau prêt</text>
+<text x='360' y='297' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#43525f'>Indemnités, frais de dossier et de garantie</text>
+<text x='400' y='347' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#43525f'>Dans les deux cas : comparez le coût total de l’opération</text>
+</svg>
