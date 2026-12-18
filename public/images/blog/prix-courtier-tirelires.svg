@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='360' viewBox='0 0 800 360' role='img' aria-labelledby='t d'>
+<title id='t'>Deux tirelires : honoraires et commission</title>
+<desc id='d'>Le courtier peut être rémunéré par l’emprunteur (honoraires), par la banque (commission) ou par les deux, selon le mandat.</desc>
+<rect width='800' height='360' rx='18' fill='#f7f5f0'/>
+<circle cx='175' cy='62' r='16' fill='#87b9d8' stroke='#1d5d8f' stroke-width='3'/>
+<rect x='90' y='100' width='170' height='170' rx='28' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='4'/>
+<rect x='135' y='112' width='80' height='12' rx='6' fill='#1d5d8f'/>
+<text x='175' y='188' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='28' font-weight='800' fill='#102a43'>Vous</text>
+<text x='175' y='224' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='20' fill='#43525f'>Honoraires</text>
+<circle cx='625' cy='62' r='16' fill='#87b9d8' stroke='#1d5d8f' stroke-width='3'/>
+<rect x='540' y='100' width='170' height='170' rx='28' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='4'/>
+<rect x='585' y='112' width='80' height='12' rx='6' fill='#1d5d8f'/>
+<text x='625' y='188' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='28' font-weight='800' fill='#102a43'>La banque</text>
+<text x='625' y='224' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='20' fill='#43525f'>Commission</text>
+<line x1='262' y1='185' x2='324' y2='185' stroke='#1d5d8f' stroke-width='4'/>
+<polygon points='324,173 340,185 324,197' fill='#1d5d8f'/>
+<line x1='538' y1='185' x2='476' y2='185' stroke='#1d5d8f' stroke-width='4'/>
+<polygon points='476,173 460,185 476,197' fill='#1d5d8f'/>
+<circle cx='400' cy='185' r='62' fill='#102a43'/>
+<text x='400' y='193' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#ffffff'>Courtier</text>
+<text x='400' y='330' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='20' fill='#43525f'>Selon le mandat : l’une, l’autre, ou les deux</text>
+</svg>

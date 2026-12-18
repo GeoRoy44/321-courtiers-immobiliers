@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Prix d’un courtier immobilier : honoraires, commission et frais de courtage',
+    seoTitle: 'Prix d’un courtier immobilier : honoraires et commission',
+    href: '/blog/prix-courtier-immobilier/',
+    category: 'Comparer les options',
+    description: 'Prix d’un courtier immobilier : honoraires payés par l’emprunteur, commission de la banque, quand payer et comment comparer les frais avant de signer.',
+    date: '2026-12-18',
+  },
+  {
     title: 'Comment trouver un courtier immobilier : méthode pour vérifier et comparer les options',
     seoTitle: 'Trouver un courtier immobilier : méthode et vérifications',
     href: '/blog/comment-trouver-un-courtier-immobilier/',
