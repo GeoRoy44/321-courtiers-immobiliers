@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='360' viewBox='0 0 800 360' role='img' aria-labelledby='t d'>
+<title id='t'>Changer d’assurance emprunteur : six gestes</title>
+<desc id='d'>Six gestes dans l’ordre : retrouver la fiche des garanties, comparer les contrats, déposer la demande de substitution, attendre la réponse de la banque, résilier l’ancien contrat, conserver les preuves.</desc>
+<rect width='800' height='360' rx='18' fill='#f7f5f0'/>
+<text x='400' y='70' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='24' font-weight='800' fill='#102a43'>Changer d’assurance emprunteur : six gestes</text>
+<line x1='80' y1='150' x2='730' y2='150' stroke='#1d5d8f' stroke-width='5'/>
+<circle cx='80' cy='150' r='24' fill='#102a43'/>
+<circle cx='210' cy='150' r='24' fill='#102a43'/>
+<circle cx='340' cy='150' r='24' fill='#102a43'/>
+<circle cx='470' cy='150' r='24' fill='#102a43'/>
+<circle cx='600' cy='150' r='24' fill='#102a43'/>
+<circle cx='730' cy='150' r='24' fill='#102a43'/>
+<text x='80' y='158' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#ffffff'>1</text>
+<text x='210' y='158' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#ffffff'>2</text>
+<text x='340' y='158' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#ffffff'>3</text>
+<text x='470' y='158' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#ffffff'>4</text>
+<text x='600' y='158' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#ffffff'>5</text>
+<text x='730' y='158' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#ffffff'>6</text>
+<text x='80' y='205' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>Fiche des</text>
+<text x='80' y='227' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>garanties</text>
+<text x='210' y='205' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>Comparer</text>
+<text x='210' y='227' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>les contrats</text>
+<text x='340' y='205' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>Demande de</text>
+<text x='340' y='227' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>substitution</text>
+<text x='470' y='205' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>Réponse de</text>
+<text x='470' y='227' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>la banque</text>
+<text x='600' y='205' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>Résilier</text>
+<text x='600' y='227' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>l’ancien contrat</text>
+<text x='730' y='205' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>Garder</text>
+<text x='730' y='227' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#102a43'>les preuves</text>
+<text x='400' y='310' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#43525f'>Ne résiliez l’ancien contrat qu’après l’accord de la banque</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='360' viewBox='0 0 800 360' role='img' aria-labelledby='t d'>
+<title id='t'>Questionnaire de santé : les seuils par personne assurée</title>
+<desc id='d'>Pas de questionnaire de santé jusqu’à 200 000 euros par personne si le prêt est remboursé avant 60 ans. Questionnaire obligatoire au-delà de 200 000 euros ou si le prêt s’achève à 60 ans ou plus.</desc>
+<rect width='800' height='360' rx='18' fill='#f7f5f0'/>
+<text x='400' y='46' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#102a43'>Questionnaire de santé : les seuils par personne assurée</text>
+<rect x='40' y='75' width='440' height='56' rx='12' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='60' y='109' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#102a43'>Jusqu’à 200 000 € et prêt remboursé avant 60 ans</text>
+<line x1='480' y1='103' x2='516' y2='103' stroke='#1d5d8f' stroke-width='4'/>
+<rect x='520' y='75' width='240' height='56' rx='12' fill='#e8f1ed' stroke='#376c5d' stroke-width='3'/>
+<text x='640' y='109' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='17' font-weight='800' fill='#102a43'>Pas de questionnaire</text>
+<rect x='40' y='150' width='440' height='56' rx='12' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='60' y='184' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#102a43'>Part assurée supérieure à 200 000 €</text>
+<line x1='480' y1='178' x2='516' y2='178' stroke='#1d5d8f' stroke-width='4'/>
+<rect x='520' y='150' width='240' height='56' rx='12' fill='#102a43'/>
+<text x='640' y='184' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='17' font-weight='800' fill='#ffffff'>Questionnaire obligatoire</text>
+<rect x='40' y='225' width='440' height='56' rx='12' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='60' y='259' font-family='Manrope, Arial, sans-serif' font-size='17' fill='#102a43'>Prêt remboursé à 60 ans ou plus</text>
+<line x1='480' y1='253' x2='516' y2='253' stroke='#1d5d8f' stroke-width='4'/>
+<rect x='520' y='225' width='240' height='56' rx='12' fill='#102a43'/>
+<text x='640' y='259' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='17' font-weight='800' fill='#ffffff'>Questionnaire obligatoire</text>
+<text x='400' y='328' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#43525f'>Droit à l’oubli possible : cancer ou hépatite C, sous conditions</text>
+</svg>

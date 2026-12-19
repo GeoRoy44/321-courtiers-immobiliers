@@ -1,0 +1,287 @@
+---
+const changeUrl = 'https://www.economie.gouv.fr/particuliers/emprunter-et-sassurer/achat-immobilier-pouvez-vous-changer-dassurance-emprunteur';
+const healthUrl = 'https://www.economie.gouv.fr/particuliers/gerer-mon-argent/emprunter-et-sassurer/assurance-emprunteur-questionnaire-de-sante-quand-est-ce-obligatoire';
+---
+<section class='ae-widget' data-assurance-widget aria-labelledby='ae-widget-title'>
+  <h2 class='ae-widget-title' id='ae-widget-title'>Votre assurance emprunteur en deux minutes</h2>
+  <p class='ae-widget-lead'>Deux outils indicatifs pour voir clair avant de changer de contrat. Rien n’est enregistré : les calculs se font dans votre navigateur.</p>
+
+  <div class='ae-tabs' role='tablist' aria-label='Choisir un outil'>
+    <button type='button' class='ae-tab' role='tab' id='ae-tab-cost' aria-controls='ae-panel-cost' aria-selected='true'>Comparer le coût</button>
+    <button type='button' class='ae-tab' role='tab' id='ae-tab-health' aria-controls='ae-panel-health' aria-selected='false' tabindex='-1'>Questionnaire de santé</button>
+  </div>
+
+  <div class='ae-panel' role='tabpanel' id='ae-panel-cost' aria-labelledby='ae-tab-cost'>
+    <form class='ae-form' data-form='cost' novalidate>
+      <fieldset class='ae-fieldset'>
+        <legend>Votre cotisation actuelle est calculée sur…</legend>
+        <label class='ae-radio'><input type='radio' name='base' value='constant' checked /> le capital initial (cotisation constante)</label>
+        <label class='ae-radio'><input type='radio' name='base' value='decreasing' /> le capital restant dû (cotisation décroissante)</label>
+      </fieldset>
+      <div class='ae-grid'>
+        <div class='ae-field'>
+          <label for='ae-capital' data-capital-label>Capital initial emprunté (€)</label>
+          <input id='ae-capital' name='capital' type='number' inputmode='decimal' min='1' step='1000' placeholder='200000' />
+        </div>
+        <div class='ae-field'>
+          <label for='ae-years'>Durée restante (années)</label>
+          <input id='ae-years' name='years' type='number' inputmode='decimal' min='1' max='40' step='0.5' placeholder='15' />
+        </div>
+        <div class='ae-field'>
+          <label for='ae-current'>Taux d’assurance actuel (% par an)</label>
+          <input id='ae-current' name='currentRate' type='number' inputmode='decimal' min='0' max='5' step='0.01' placeholder='0.30' />
+        </div>
+        <div class='ae-field'>
+          <label for='ae-new'>Taux d’assurance proposé (% par an)</label>
+          <input id='ae-new' name='newRate' type='number' inputmode='decimal' min='0' max='5' step='0.01' placeholder='0.15' />
+        </div>
+        <div class='ae-field' data-loan-row hidden>
+          <label for='ae-loan'>Taux nominal de votre prêt (% par an)</label>
+          <input id='ae-loan' name='loanRate' type='number' inputmode='decimal' min='0' max='15' step='0.01' placeholder='3' />
+        </div>
+      </div>
+    </form>
+    <div class='ae-result' aria-live='polite'>
+      <p class='ae-hint' data-cost-hint>Renseignez les champs pour obtenir une estimation.</p>
+      <dl class='ae-figures' data-cost-figures hidden>
+        <div class='ae-figure'><dt>Contrat actuel, coût estimé</dt><dd data-out-current></dd></div>
+        <div class='ae-figure'><dt>Contrat proposé, coût estimé</dt><dd data-out-new></dd></div>
+      </dl>
+      <p class='ae-diff' data-out-diff hidden></p>
+    </div>
+  </div>
+
+  <div class='ae-panel' role='tabpanel' id='ae-panel-health' aria-labelledby='ae-tab-health' hidden>
+    <form class='ae-form' data-form='health' novalidate>
+      <div class='ae-grid'>
+        <div class='ae-field'>
+          <label for='ae-part'>Part assurée par personne (€)</label>
+          <input id='ae-part' name='insuredPart' type='number' inputmode='decimal' min='1' step='1000' placeholder='150000' />
+        </div>
+        <div class='ae-field'>
+          <label for='ae-age'>Votre âge aujourd’hui</label>
+          <input id='ae-age' name='age' type='number' inputmode='numeric' min='18' max='85' step='1' placeholder='40' />
+        </div>
+        <div class='ae-field'>
+          <label for='ae-health-years'>Durée restante du prêt (années)</label>
+          <input id='ae-health-years' name='years' type='number' inputmode='decimal' min='1' max='40' step='0.5' placeholder='15' />
+        </div>
+      </div>
+      <label class='ae-radio ae-check'><input type='checkbox' name='oblivion' /> J’ai eu un cancer ou une hépatite C, le protocole thérapeutique est terminé depuis plus de cinq ans et sans rechute.</label>
+    </form>
+    <div class='ae-result' aria-live='polite'>
+      <p class='ae-hint' data-health-hint>Renseignez les trois premiers champs pour voir si le questionnaire s’applique.</p>
+      <div class='ae-status' data-health-status hidden>
+        <p class='ae-status-title' data-health-title></p>
+        <p class='ae-status-text' data-health-text></p>
+      </div>
+    </div>
+  </div>
+
+  <p class='ae-disclaimer'>Outil indicatif, sans valeur contractuelle : il ne remplace ni l’étude de votre assureur ni l’avis de votre banque, et ne garantit aucune économie. Sources : <a href={changeUrl}>economie.gouv, changer d’assurance emprunteur</a> et <a href={healthUrl}>economie.gouv, questionnaire de santé</a>.</p>
+</section>
+
+<script>
+  import { remainingInsuranceCost, healthQuestionnaire } from '../lib/assurance-calc';
+  import type { InsuranceBase } from '../lib/assurance-calc';
+
+  const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+
+  function readNumber(form: HTMLFormElement, name: string): number {
+    const field = form.elements.namedItem(name) as HTMLInputElement | null;
+    if (!field) return Number.NaN;
+    const raw = field.value.replace(',', '.').trim();
+    return raw === '' ? Number.NaN : Number(raw);
+  }
+
+  function countFilled(form: HTMLFormElement, names: string[]): number {
+    return names.filter((name) => !Number.isNaN(readNumber(form, name))).length;
+  }
+
+  function initTabs(root: HTMLElement): void {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+    const select = (index: number, focus: boolean): void => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].hidden = !active;
+      });
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i, false));
+      tab.addEventListener('keydown', (event: KeyboardEvent) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          select((i + 1) % tabs.length, true);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          select((i - 1 + tabs.length) % tabs.length, true);
+        }
+      });
+    });
+  }
+
+  function initCost(root: HTMLElement): void {
+    const form = root.querySelector<HTMLFormElement>('[data-form=cost]');
+    const hint = root.querySelector<HTMLElement>('[data-cost-hint]');
+    const figures = root.querySelector<HTMLElement>('[data-cost-figures]');
+    const outCurrent = root.querySelector<HTMLElement>('[data-out-current]');
+    const outNew = root.querySelector<HTMLElement>('[data-out-new]');
+    const outDiff = root.querySelector<HTMLElement>('[data-out-diff]');
+    const loanRow = root.querySelector<HTMLElement>('[data-loan-row]');
+    const capitalLabel = root.querySelector<HTMLElement>('[data-capital-label]');
+    if (!form || !hint || !figures || !outCurrent || !outNew || !outDiff || !loanRow || !capitalLabel) return;
+
+    const update = (): void => {
+      const base = ((form.elements.namedItem('base') as RadioNodeList).value || 'constant') as InsuranceBase;
+      const decreasing = base === 'decreasing';
+      loanRow.hidden = !decreasing;
+      capitalLabel.textContent = decreasing ? 'Capital restant dû aujourd’hui (€)' : 'Capital initial emprunté (€)';
+
+      const capital = readNumber(form, 'capital');
+      const years = readNumber(form, 'years');
+      const currentRate = readNumber(form, 'currentRate');
+      const newRate = readNumber(form, 'newRate');
+      const loanRate = decreasing ? readNumber(form, 'loanRate') : 0;
+      const names = decreasing ? ['capital', 'years', 'currentRate', 'newRate', 'loanRate'] : ['capital', 'years', 'currentRate', 'newRate'];
+
+      const valid = capital > 0 && years >= 1 && years <= 40
+        && currentRate >= 0 && currentRate <= 5
+        && newRate >= 0 && newRate <= 5
+        && loanRate >= 0 && loanRate <= 15;
+
+      if (!valid) {
+        figures.hidden = true;
+        outDiff.hidden = true;
+        hint.hidden = false;
+        hint.textContent = countFilled(form, names) === 0
+          ? 'Renseignez les champs pour obtenir une estimation.'
+          : 'Vérifiez les valeurs : durée de 1 à 40 ans, taux d’assurance de 0 à 5 %, taux du prêt de 0 à 15 %.';
+        return;
+      }
+
+      const current = remainingInsuranceCost({ base, capital, years, insuranceRatePct: currentRate, loanRatePct: loanRate });
+      const proposed = remainingInsuranceCost({ base, capital, years, insuranceRatePct: newRate, loanRatePct: loanRate });
+      const gap = current - proposed;
+
+      outCurrent.textContent = euro.format(current);
+      outNew.textContent = euro.format(proposed);
+      if (Math.abs(gap) < 1) {
+        outDiff.textContent = 'Écart estimé : aucun sur la durée restante.';
+      } else if (gap > 0) {
+        outDiff.textContent = `Écart estimé : environ ${euro.format(gap)} de moins sur la durée restante, avant comparaison des garanties.`;
+      } else {
+        outDiff.textContent = `Écart estimé : le contrat proposé coûterait environ ${euro.format(-gap)} de plus sur la durée restante.`;
+      }
+      hint.hidden = true;
+      figures.hidden = false;
+      outDiff.hidden = false;
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (event: Event) => event.preventDefault());
+    update();
+  }
+
+  function initHealth(root: HTMLElement): void {
+    const form = root.querySelector<HTMLFormElement>('[data-form=health]');
+    const hint = root.querySelector<HTMLElement>('[data-health-hint]');
+    const status = root.querySelector<HTMLElement>('[data-health-status]');
+    const title = root.querySelector<HTMLElement>('[data-health-title]');
+    const text = root.querySelector<HTMLElement>('[data-health-text]');
+    if (!form || !hint || !status || !title || !text) return;
+
+    const update = (): void => {
+      const insuredPart = readNumber(form, 'insuredPart');
+      const age = readNumber(form, 'age');
+      const years = readNumber(form, 'years');
+      const oblivionField = form.elements.namedItem('oblivion') as HTMLInputElement | null;
+      const oblivionConditionsMet = Boolean(oblivionField && oblivionField.checked);
+
+      const valid = insuredPart > 0 && age >= 18 && age <= 85 && years >= 1 && years <= 40;
+      if (!valid) {
+        status.hidden = true;
+        hint.hidden = false;
+        hint.textContent = countFilled(form, ['insuredPart', 'age', 'years']) === 0
+          ? 'Renseignez les trois premiers champs pour voir si le questionnaire s’applique.'
+          : 'Vérifiez les valeurs : âge de 18 à 85 ans, durée de 1 à 40 ans.';
+        return;
+      }
+
+      const result = healthQuestionnaire({ insuredPart, age, years, oblivionConditionsMet });
+      const endAge = Math.round(result.ageAtEnd);
+      const reasons: string[] = [];
+      if (result.overAmount) reasons.push('La part assurée dépasse 200 000 € par personne.');
+      if (result.tooOld) reasons.push(`Le prêt s’achèverait vers ${endAge} ans, soit 60 ans ou plus.`);
+
+      status.classList.toggle('is-warn', result.questionnaireRequired);
+      status.classList.toggle('is-ok', !result.questionnaireRequired);
+      title.textContent = result.questionnaireRequired
+        ? 'Le questionnaire de santé reste obligatoire'
+        : 'Pas de questionnaire de santé dans votre situation';
+
+      let message = result.questionnaireRequired
+        ? reasons.join(' ')
+        : `La part assurée ne dépasse pas 200 000 € par personne et le prêt s’achèverait avant vos 60 ans (vers ${endAge} ans), d’après la règle en vigueur depuis le 1er juin 2022.`;
+      if (result.oblivion === 'may-apply') {
+        message += ' Droit à l’oubli : si les conditions sont remplies, vous n’avez pas à déclarer cette pathologie.';
+      } else if (result.oblivion === 'too-late') {
+        message += ' Droit à l’oubli : il suppose que l’échéance du contrat intervienne avant votre 71e anniversaire.';
+      }
+      message += ' Les autres pathologies restent à déclarer.';
+      text.textContent = message;
+
+      hint.hidden = true;
+      status.hidden = false;
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', (event: Event) => event.preventDefault());
+    update();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-assurance-widget]').forEach((root) => {
+    initTabs(root);
+    initCost(root);
+    initHealth(root);
+  });
+</script>
+
+<style>
+  .ae-widget { margin: 0 0 40px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--mist); }
+  .ae-widget-title { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+  .ae-widget-lead { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+  .ae-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .ae-tab { min-height: 44px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--navy); font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; }
+  .ae-tab[aria-selected='true'] { border-color: var(--navy); background: var(--navy); color: white; }
+  .ae-fieldset { margin: 0 0 18px; padding: 0; border: 0; }
+  .ae-fieldset legend { margin-bottom: 8px; padding: 0; color: var(--navy); font-size: .88rem; font-weight: 800; }
+  .ae-radio { display: block; margin: 6px 0; color: #43525f; font-size: .92rem; }
+  .ae-radio input { margin-right: 8px; }
+  .ae-check { margin-top: 16px; }
+  .ae-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .ae-field label { display: block; margin-bottom: 6px; color: var(--navy); font-size: .82rem; font-weight: 800; }
+  .ae-field input { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; }
+  .ae-field input:focus { outline: 3px solid rgba(29, 93, 143, .18); border-color: var(--blue); }
+  .ae-result { margin-top: 20px; }
+  .ae-hint { margin: 0; color: var(--muted); font-size: .9rem; }
+  .ae-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
+  .ae-figure { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--paper); }
+  .ae-figure dt { color: var(--muted); font-size: .8rem; font-weight: 700; }
+  .ae-figure dd { margin: 6px 0 0; color: var(--navy); font-family: 'DM Serif Display', Georgia, serif; font-size: 1.7rem; }
+  .ae-diff { margin: 0; padding: 14px 16px; border-left: 4px solid var(--blue); border-radius: 8px; background: var(--blue-soft); color: #244158; font-weight: 700; }
+  .ae-status { padding: 16px 18px; border-left: 4px solid var(--blue); border-radius: 8px; background: var(--blue-soft); }
+  .ae-status.is-ok { border-left-color: var(--success); background: #e8f1ed; }
+  .ae-status.is-warn { border-left-color: var(--blue); background: var(--blue-soft); }
+  .ae-status-title { margin: 0 0 6px; color: var(--navy); font-weight: 800; }
+  .ae-status-text { margin: 0; color: #43525f; font-size: .92rem; }
+  .ae-disclaimer { margin: 20px 0 0; color: var(--muted); font-size: .78rem; }
+  @media (max-width: 600px) {
+    .ae-widget { padding: 20px 16px; }
+    .ae-grid, .ae-figures { grid-template-columns: 1fr; }
+  }
+</style>

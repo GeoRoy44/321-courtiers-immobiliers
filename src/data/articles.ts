@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Changer d’assurance emprunteur : quand, comment et quelles économies possibles ?',
+    seoTitle: 'Changer d’assurance emprunteur : quand et comment ?',
+    href: '/blog/changer-assurance-emprunteur/',
+    category: 'Financement',
+    description: 'Changer d’assurance emprunteur : loi Lemoine, démarches, délais, équivalence des garanties et refus de la banque. Les étapes pour résilier sans erreur.',
+    date: '2026-12-20',
+  },
+  {
     title: 'Renégocier un prêt immobilier : quand faire appel à un courtier ?',
     seoTitle: 'Renégocier son prêt immobilier : banque ou courtier ?',
     href: '/blog/renegocier-pret-immobilier/',
