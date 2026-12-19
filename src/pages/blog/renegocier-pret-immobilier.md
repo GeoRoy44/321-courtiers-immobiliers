@@ -83,7 +83,7 @@ Cas particulier : une renégociation par simple avenant ne débloque aucun nouve
 
 ## Faux courtiers et faux rachats : comment se protéger
 
-Les opérations de rachat attirent aussi les escrocs. En septembre 2024, l’ACPR a alerté sur la [recrudescence de fausses offres de prêt immobilier et de rachat de crédit](https://www.afoc.net/attention-aux-fausses-offres-de-pret-immobilier-ou-de-rachat-de-credit). Elle recommande un contre-appel au siège de la société citée, à partir d’un numéro trouvé par vos propres moyens, et publie des listes noires de noms de domaine déjà identifiés.
+Les opérations de rachat attirent aussi les escrocs. En septembre 2024, l’ACPR a alerté sur la [recrudescence de fausses offres de prêt immobilier et de rachat de crédit](https://acpr.banque-france.fr/fr/communiques-de-presse/lacpr-met-en-garde-le-public-contre-la-multiplication-de-fausses-offres-de-pret-immobilier-ou-de). Elle recommande un contre-appel au siège de la société citée, à partir d’un numéro trouvé par vos propres moyens, et publie des listes noires de noms de domaine déjà identifiés.
 
 Autres réflexes : vérifiez l’inscription de l’intermédiaire au [registre ORIAS](https://www.orias.fr/), et rappelez-vous le conseil d’[ABE Infoservice](https://www.abe-infoservice.fr/fr/actualites/attention-aux-faux-rachats-de-credit) : ne versez aucune somme pour l’obtention d’un prêt ou le déblocage des fonds. Notre [grille de comparaison](/blog/comment-trouver-un-courtier-immobilier/#criteres-comparaison) vous aide à poser les bonnes questions.
 
