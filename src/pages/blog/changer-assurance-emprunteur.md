@@ -30,6 +30,10 @@ Pour une première idée, essayez les deux outils ci-dessous, puis lisez les rè
 
 Oui. Depuis le 1er septembre 2022, [tous les emprunteurs, y compris ceux dont le contrat est déjà en cours, peuvent changer d’assurance à tout moment](https://www.economie.gouv.fr/particuliers/emprunter-et-sassurer/achat-immobilier-pouvez-vous-changer-dassurance-emprunteur), sans attendre la fin de la première année. C’est la loi Lemoine du 28 février 2022 qui a fait sauter ce verrou, et la résiliation se fait sans frais.
 
+![Vue d’une maison à Casey Key, en Floride, pour illustrer un bien financé par un prêt immobilier](https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Casey_Key_house.jpg/960px-Casey_Key_house.jpg)
+
+*Photo : Nyttend, domaine public. Source : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Casey_Key_house.jpg).*
+
 « À tout moment » ne veut pas dire « sans condition ». Trois règles à garder en tête :
 
 - le nouveau contrat doit présenter une équivalence des garanties avec celles exigées par votre banque (décès et invalidité, par exemple) ;
@@ -67,6 +71,10 @@ La loi a aussi allégé le questionnaire de santé dans certains cas, un point q
 
 Rassurez-vous : pas besoin de diplôme en droit des assurances. Six gestes, dans cet ordre.
 
+![Homme en chemise qui signe des documents imprimés, pour illustrer la demande de substitution d’assurance](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Sign_here_%28Unsplash%29.jpg/960px-Sign_here_%28Unsplash%29.jpg)
+
+*Photo : Helloquence, CC0 1.0. Source : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sign_here_%28Unsplash%29.jpg).*
+
 1. Sortez la fiche personnalisée remise à la signature de votre prêt : elle indique les garanties et niveaux de couverture minimum exigés par votre banque.
 2. Comparez des contrats qui respectent ces garanties, en regardant le coût total et pas seulement le tarif.
 3. Transmettez à votre banque votre demande de substitution, avec le nouveau contrat : le dossier doit être complet.
@@ -81,6 +89,10 @@ Rassurez-vous : pas besoin de diplôme en droit des assurances. Six gestes, dans
 ## Quand changer d’assurance emprunteur pour économiser davantage ?
 
 Il n’existe pas de « bon mois ». En revanche, plus il vous reste d’années à rembourser et plus le capital restant dû est élevé, plus l’écart de coût entre deux contrats a de poids. Inversement, à quelques mois de l’échéance, le gain devient mince.
+
+![Bureau avec ordinateur portable et calculatrice, pour illustrer la comparaison du coût de deux assurances](https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Desktop_with_laptop_and_calculator_%28Unsplash%29.jpg/960px-Desktop_with_laptop_and_calculator_%28Unsplash%29.jpg)
+
+*Photo : Oliver Thomas Klein, CC0 1.0. Source : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_%28Unsplash%29.jpg).*
 
 Un exemple d’école, avec des chiffres inventés et simplifiés : sur 200 000 € et 15 ans, une assurance à 0,30 % par an du capital initial coûte 600 € par an, soit 9 000 €. À 0,15 %, elle coûte 300 € par an, soit 4 500 €. L’écart de 4 500 € n’est qu’une illustration : les vrais montants dépendent de votre profil, du contrat et du mode de calcul. Le coût de l’assurance obligatoire entre aussi dans le TAEG, l’indicateur à surveiller pour comparer deux offres de prêt : notre [guide du prêt immobilier](/blog/pret-immobilier/) explique comment le lire. Vous pouvez aussi tester le comparateur en haut de page.
 
@@ -198,6 +210,10 @@ Oui, mais vérifiez que l’intermédiaire est inscrit comme intermédiaire en a
 
 Changer d’assurance emprunteur est un droit, pas une faveur : à tout moment, sans frais, dès lors que les garanties sont équivalentes. Les économies existent peut-être, mais elles dépendent de votre profil, de votre capital restant dû et du contrat choisi. Comparez donc le coût total et les garanties, pas l’étiquette.
 
+![Photographie d’une clé, symbole du logement](https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Photo_of_a_key.jpg/960px-Photo_of_a_key.jpg)
+
+*Photo : Mikael Häggström, CC0 1.0. Source : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Photo_of_a_key.jpg).*
+
 Pour aller plus loin, relisez notre guide sur le [prix d’un courtier immobilier](/blog/prix-courtier-immobilier/) et celui sur la [renégociation d’un prêt](/blog/renegocier-pret-immobilier/). Pour trouver un professionnel près de chez vous, consultez les listes locales de [Nantes](/courtier-pret-immobilier-nantes/), [Rennes](/courtier-pret-immobilier-rennes/) et [Reims](/courtier-pret-immobilier-reims/), non exhaustives et sans classement. Notre [méthode](/a-propos/) en précise les limites, et l’[annuaire](/annuaire-courtiers-pret-immobilier/) donne un premier point de départ.
 
-Illustrations : créations originales de 321 Courtiers Immobiliers, mises à disposition sans restriction ([licence CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr)).
+Illustrations : créations originales de 321 Courtiers Immobiliers, mises à disposition sans restriction ([licence CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr)). Photos : Wikimedia Commons, voir les légendes pour les auteurs et les licences.
