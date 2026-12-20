@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Documents à fournir pour un prêt immobilier : la liste par profil',
+    seoTitle: 'Documents pour un prêt immobilier : la liste par profil',
+    href: '/blog/documents-pret-immobilier/',
+    category: 'Dossier de prêt',
+    description: 'Documents pour un prêt immobilier : identité, revenus, comptes, projet. La liste par profil pour monter un dossier complet sans aller-retour.',
+    date: '2026-12-20',
+  },
+  {
     title: 'Changer d’assurance emprunteur : quand, comment et quelles économies possibles ?',
     seoTitle: 'Changer d’assurance emprunteur : quand et comment ?',
     href: '/blog/changer-assurance-emprunteur/',

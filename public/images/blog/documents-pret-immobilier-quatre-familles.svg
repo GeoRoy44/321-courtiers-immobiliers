@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='360' viewBox='0 0 800 360' role='img' aria-labelledby='t d'>
+<title id='t'>Dossier de prêt immobilier : quatre familles de pièces</title>
+<desc id='d'>Quatre familles de pièces : identité et situation (pièce d’identité, domicile, situation familiale), revenus (bulletins ou bilans, avis d’imposition, contrat de travail), comptes et crédits (relevés de compte, épargne et apport, crédits en cours), projet (compromis de vente, réservation, devis et permis).</desc>
+<rect width='800' height='360' rx='18' fill='#f7f5f0'/>
+<text x='400' y='56' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#102a43'>Dossier de prêt immobilier : quatre familles de pièces</text>
+<rect x='30' y='90' width='170' height='170' rx='14' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='115' y='126' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='20' font-weight='800' fill='#102a43'>Identité</text>
+<text x='115' y='166' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Pièce d’identité</text>
+<text x='115' y='196' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Domicile</text>
+<text x='115' y='226' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Situation familiale</text>
+<rect x='220' y='90' width='170' height='170' rx='14' fill='#e8f1ed' stroke='#376c5d' stroke-width='3'/>
+<text x='305' y='126' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='20' font-weight='800' fill='#102a43'>Revenus</text>
+<text x='305' y='166' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Bulletins ou bilans</text>
+<text x='305' y='196' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Avis d’imposition</text>
+<text x='305' y='226' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Contrat de travail</text>
+<rect x='410' y='90' width='170' height='170' rx='14' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='495' y='126' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='20' font-weight='800' fill='#102a43'>Comptes</text>
+<text x='495' y='166' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Relevés de compte</text>
+<text x='495' y='196' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Épargne et apport</text>
+<text x='495' y='226' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Crédits en cours</text>
+<rect x='600' y='90' width='170' height='170' rx='14' fill='#e8f1ed' stroke='#376c5d' stroke-width='3'/>
+<text x='685' y='126' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='20' font-weight='800' fill='#102a43'>Projet</text>
+<text x='685' y='166' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Compromis de vente</text>
+<text x='685' y='196' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Réservation (neuf)</text>
+<text x='685' y='226' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='15' fill='#43525f'>Devis, permis</text>
+<text x='400' y='312' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='16' fill='#43525f'>La liste exacte varie selon le prêteur</text>
+</svg>

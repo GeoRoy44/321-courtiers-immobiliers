@@ -1,0 +1,152 @@
+---
+const profiles = [
+  { value: 'cdi', label: 'Salarié en CDI' },
+  { value: 'cdd', label: 'CDD ou intérim' },
+  { value: 'independant', label: 'Indépendant ou dirigeant' },
+  { value: 'retraite', label: 'Retraité' },
+];
+const projects = [
+  { value: 'ancien', label: 'Achat dans l’ancien' },
+  { value: 'neuf', label: 'Achat dans le neuf (VEFA)' },
+  { value: 'construction', label: 'Construction' },
+  { value: 'locatif', label: 'Investissement locatif' },
+];
+const cmUrl = 'https://www.creditmutuel.fr/fr/particuliers/credits/documents-pret-immobilier.html';
+const sgUrl = 'https://particuliers.sg.fr/nos-conseils/emprunter/documents-pret-immobilier';
+---
+<section class='dw-widget' data-documents-widget aria-labelledby='dw-title'>
+  <h2 class='dw-title' id='dw-title'>Votre checklist de documents en deux clics</h2>
+  <p class='dw-lead'>Choisissez votre profil et votre projet, puis cochez les pièces au fur et à mesure. Rien n’est enregistré : tout se passe dans votre navigateur.</p>
+
+  <form class='dw-form' data-dw-form novalidate>
+    <div class='dw-grid'>
+      <fieldset class='dw-fieldset'>
+        <legend>Votre profil</legend>
+        {profiles.map((item, index) => (
+          <label class='dw-radio'><input type='radio' name='profile' value={item.value} checked={index === 0} /> {item.label}</label>
+        ))}
+      </fieldset>
+      <fieldset class='dw-fieldset'>
+        <legend>Votre projet</legend>
+        {projects.map((item, index) => (
+          <label class='dw-radio'><input type='radio' name='project' value={item.value} checked={index === 0} /> {item.label}</label>
+        ))}
+      </fieldset>
+    </div>
+    <label class='dw-radio dw-couple'><input type='checkbox' name='couple' /> Nous empruntons à deux</label>
+  </form>
+
+  <p class='dw-note' data-dw-note hidden>Chaque emprunteur fournit ses propres justificatifs : refaites la liste pour chacun, en choisissant son profil.</p>
+  <p class='dw-count' data-dw-count aria-live='polite'></p>
+  <div data-dw-list></div>
+  <button type='button' class='dw-reset' data-dw-reset>Tout décocher</button>
+
+  <p class='dw-disclaimer'>Liste indicative, établie à partir des pages du <a href={cmUrl}>Crédit Mutuel</a> et de <a href={sgUrl}>SG</a>, complétées par des guides de courtiers. Chaque prêteur peut demander des pièces différentes ou supplémentaires. Ce n’est ni une offre de crédit ni un conseil personnalisé.</p>
+</section>
+
+<script>
+  import { buildChecklist } from '../lib/documents-checklist';
+  import type { Profile, Project } from '../lib/documents-checklist';
+
+  function init(root: HTMLElement): void {
+    const form = root.querySelector<HTMLFormElement>('[data-dw-form]');
+    const list = root.querySelector<HTMLElement>('[data-dw-list]');
+    const count = root.querySelector<HTMLElement>('[data-dw-count]');
+    const note = root.querySelector<HTMLElement>('[data-dw-note]');
+    const reset = root.querySelector<HTMLButtonElement>('[data-dw-reset]');
+    if (!form || !list || !count || !note || !reset) return;
+
+    const checked = new Set<string>();
+
+    const updateCount = (): void => {
+      const total = list.querySelectorAll('input[type=checkbox]').length;
+      const done = list.querySelectorAll('input[type=checkbox]:checked').length;
+      count.textContent = `${done} pièce${done > 1 ? 's' : ''} prête${done > 1 ? 's' : ''} sur ${total}`;
+    };
+
+    const render = (): void => {
+      const profile = (form.elements.namedItem('profile') as RadioNodeList).value as Profile;
+      const project = (form.elements.namedItem('project') as RadioNodeList).value as Project;
+      const couple = form.elements.namedItem('couple') as HTMLInputElement;
+      note.hidden = !couple.checked;
+      list.textContent = '';
+
+      buildChecklist(profile, project).forEach((group) => {
+        const section = document.createElement('section');
+        section.className = 'dw-group';
+        const heading = document.createElement('h3');
+        heading.textContent = group.title;
+        section.appendChild(heading);
+        const items = document.createElement('ul');
+        items.className = 'dw-items';
+
+        group.items.forEach((item) => {
+          const li = document.createElement('li');
+          const label = document.createElement('label');
+          const input = document.createElement('input');
+          input.type = 'checkbox';
+          input.checked = checked.has(item.id);
+          input.addEventListener('change', () => {
+            if (input.checked) checked.add(item.id);
+            else checked.delete(item.id);
+            updateCount();
+          });
+          const text = document.createElement('span');
+          const strong = document.createElement('strong');
+          strong.textContent = item.label;
+          text.appendChild(strong);
+          if (item.hint) {
+            const small = document.createElement('small');
+            small.textContent = item.hint;
+            text.appendChild(small);
+          }
+          label.appendChild(input);
+          label.appendChild(text);
+          li.appendChild(label);
+          items.appendChild(li);
+        });
+
+        section.appendChild(items);
+        list.appendChild(section);
+      });
+      updateCount();
+    };
+
+    form.addEventListener('input', render);
+    form.addEventListener('submit', (event: Event) => event.preventDefault());
+    reset.addEventListener('click', () => {
+      checked.clear();
+      render();
+    });
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-documents-widget]').forEach(init);
+</script>
+
+<style is:global>
+  .dw-widget { margin: 0 0 40px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--mist); }
+  .dw-title { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+  .dw-lead { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+  .dw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .dw-fieldset { margin: 0 0 12px; padding: 0; border: 0; }
+  .dw-fieldset legend { margin-bottom: 8px; padding: 0; color: var(--navy); font-size: .88rem; font-weight: 800; }
+  .dw-radio { display: block; margin: 6px 0; color: #43525f; font-size: .92rem; }
+  .dw-radio input { margin-right: 8px; }
+  .dw-couple { margin-top: 8px; }
+  .dw-note { margin: 12px 0 0; padding: 12px 14px; border-left: 4px solid var(--blue); border-radius: 8px; background: var(--blue-soft); color: #244158; font-size: .9rem; }
+  .dw-count { margin: 20px 0 8px; color: var(--navy); font-weight: 800; }
+  .dw-group { margin: 0 0 16px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--paper); }
+  .dw-group h3 { margin: 0 0 10px; font-size: 1rem; }
+  .dw-items { margin: 0; padding: 0; list-style: none; }
+  .dw-items li { margin: 0 0 10px; }
+  .dw-items label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .dw-items input { margin-top: 4px; }
+  .dw-items small { display: block; color: var(--muted); font-size: .82rem; }
+  .dw-reset { min-height: 44px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--navy); font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; }
+  .dw-disclaimer { margin: 20px 0 0; color: var(--muted); font-size: .78rem; }
+  @media (max-width: 600px) {
+    .dw-widget { padding: 20px 16px; }
+    .dw-grid { grid-template-columns: 1fr; }
+  }
+</style>
