@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Capacité d’emprunt : calcul, simulateur et conseils',
+    seoTitle: 'Capacité d’emprunt : calcul et simulateur gratuit',
+    href: '/blog/capacite-emprunt/',
+    category: 'Financement',
+    description: 'Capacité d’emprunt : calcul, simulateur gratuit et exemples chiffrés. Règle des 35 %, reste à vivre et leviers pour emprunter plus.',
+    date: '2026-12-26',
+  },
+  {
     title: 'Documents à fournir pour un prêt immobilier : la liste par profil',
     seoTitle: 'Documents pour un prêt immobilier : la liste par profil',
     href: '/blog/documents-pret-immobilier/',

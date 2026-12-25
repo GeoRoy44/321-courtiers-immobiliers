@@ -1,0 +1,147 @@
+---
+const durees = [10, 15, 20, 25];
+---
+<section class='ce-widget' data-capacite-widget aria-labelledby='ce-title'>
+  <h2 class='ce-title' id='ce-title'>Simulateur de capacité d’emprunt gratuit</h2>
+  <p class='ce-lead'>Estimez en quelques secondes la mensualité maximale et le capital que vous pouvez emprunter. Rien n’est enregistré : tout se passe dans votre navigateur.</p>
+
+  <form class='ce-form' data-ce-form novalidate>
+    <div class='ce-grid'>
+      <div class='ce-field'>
+        <label for='ce-revenus'>Revenus nets mensuels avant impôt (€)</label>
+        <input id='ce-revenus' name='revenus' type='text' inputmode='decimal' value='3000' autocomplete='off' />
+        <small>Si vous empruntez à deux, additionnez les revenus.</small>
+      </div>
+      <div class='ce-field'>
+        <label for='ce-credits'>Mensualités de vos crédits en cours (€)</label>
+        <input id='ce-credits' name='credits' type='text' inputmode='decimal' value='0' autocomplete='off' />
+        <small>Tous les crédits comptent, même ceux d’une autre banque.</small>
+      </div>
+      <div class='ce-field'>
+        <label for='ce-duree'>Durée du prêt</label>
+        <select id='ce-duree' name='duree'>
+          {durees.map((annees) => <option value={annees} selected={annees === 25}>{annees} ans</option>)}
+        </select>
+        <small>25 ans au maximum.</small>
+      </div>
+      <div class='ce-field'>
+        <label for='ce-taux'>Taux du crédit (% par an)</label>
+        <input id='ce-taux' name='taux' type='text' inputmode='decimal' value='3,5' autocomplete='off' />
+        <small>Valeur d’exemple : saisissez le taux de votre simulation.</small>
+      </div>
+      <div class='ce-field'>
+        <label for='ce-assurance'>Assurance emprunteur (% du capital par an)</label>
+        <input id='ce-assurance' name='assurance' type='text' inputmode='decimal' value='0,30' autocomplete='off' />
+        <small>Elle est incluse dans la mensualité.</small>
+      </div>
+      <div class='ce-field'>
+        <label for='ce-apport'>Apport personnel (€)</label>
+        <input id='ce-apport' name='apport' type='text' inputmode='decimal' value='0' autocomplete='off' />
+        <small>Il s’ajoute au capital pour donner le budget d’achat.</small>
+      </div>
+    </div>
+  </form>
+
+  <p class='ce-message' data-ce-message role='status' hidden></p>
+
+  <div class='ce-results' data-ce-results aria-live='polite'>
+    <div class='ce-card'>
+      <span>Mensualité maximale</span>
+      <strong data-ce-out='mensualite'></strong>
+    </div>
+    <div class='ce-card ce-card-main'>
+      <span>Capital empruntable</span>
+      <strong data-ce-out='capital'></strong>
+    </div>
+    <div class='ce-card'>
+      <span>Budget d’achat avec apport</span>
+      <strong data-ce-out='budget'></strong>
+    </div>
+    <div class='ce-card'>
+      <span>Reste à vivre estimé</span>
+      <strong data-ce-out='reste'></strong>
+    </div>
+  </div>
+
+  <p class='ce-disclaimer'>Estimation indicative fondée sur un taux d’effort de 35 % assurance comprise, la règle du HCSF. Ce n’est ni une offre de crédit ni un accord de prêt : la banque reste libre d’accorder ou de refuser. Les frais de notaire ne sont pas déduits, et le reste à vivre est calculé avant vos autres charges fixes.</p>
+</section>
+
+<script>
+  import { calculerCapacite, lireNombre } from '../lib/capacite-emprunt';
+
+  const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const arrondi = (valeur: number, pas: number): number => Math.round(valeur / pas) * pas;
+
+  function init(root: HTMLElement): void {
+    const form = root.querySelector<HTMLFormElement>('[data-ce-form]');
+    const results = root.querySelector<HTMLElement>('[data-ce-results]');
+    const message = root.querySelector<HTMLElement>('[data-ce-message]');
+    if (!form || !results || !message) return;
+
+    const champ = (nom: string): HTMLInputElement => form.elements.namedItem(nom) as HTMLInputElement;
+    const ecrire = (nom: string, texte: string): void => {
+      const cible = root.querySelector<HTMLElement>(`[data-ce-out="${nom}"]`);
+      if (cible) cible.textContent = texte;
+    };
+
+    const update = (): void => {
+      const revenus = lireNombre(champ('revenus').value);
+      const credits = lireNombre(champ('credits').value) ?? 0;
+      const taux = lireNombre(champ('taux').value);
+      const assurance = lireNombre(champ('assurance').value) ?? 0;
+      const apport = lireNombre(champ('apport').value) ?? 0;
+      const duree = Number(champ('duree').value);
+
+      if (revenus === null || revenus <= 0 || taux === null || taux < 0 || taux > 15 || credits < 0 || assurance < 0 || assurance > 3 || apport < 0) {
+        results.hidden = true;
+        message.textContent = 'Renseignez des revenus supérieurs à 0, un taux entre 0 et 15 % et des montants positifs.';
+        message.hidden = false;
+        return;
+      }
+
+      const resultat = calculerCapacite({ revenus, credits, duree, taux, assurance, apport });
+      ecrire('mensualite', euro.format(Math.round(resultat.mensualiteMax)));
+      ecrire('capital', `environ ${euro.format(arrondi(resultat.capital, 100))}`);
+      ecrire('budget', `environ ${euro.format(arrondi(resultat.budget, 100))}`);
+      ecrire('reste', `${euro.format(Math.round(resultat.resteAVivre))} par mois`);
+      results.hidden = false;
+
+      if (resultat.mensualiteMax === 0) {
+        message.textContent = 'Vos crédits en cours atteignent déjà 35 % de vos revenus : il ne reste pas de mensualité disponible pour un nouveau prêt.';
+        message.hidden = false;
+      } else {
+        message.hidden = true;
+      }
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (event: Event) => event.preventDefault());
+    update();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-capacite-widget]').forEach(init);
+</script>
+
+<style is:global>
+  .ce-widget { margin: 0 0 40px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--mist); }
+  .ce-title { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+  .ce-lead { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+  .ce-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .ce-field label { display: block; margin-bottom: 6px; color: var(--navy); font-size: .84rem; font-weight: 800; }
+  .ce-field input, .ce-field select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; }
+  .ce-field small { display: block; margin-top: 4px; color: var(--muted); font-size: .76rem; }
+  .ce-message { margin: 18px 0 0; padding: 12px 14px; border-left: 4px solid var(--blue); border-radius: 8px; background: var(--blue-soft); color: #244158; font-size: .9rem; }
+  .ce-results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .ce-card { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--paper); }
+  .ce-card span { display: block; color: var(--muted); font-size: .76rem; font-weight: 700; }
+  .ce-card strong { display: block; margin-top: 6px; color: var(--navy); font-size: 1.15rem; line-height: 1.25; }
+  .ce-card-main { border-color: var(--blue); background: var(--blue-soft); }
+  .ce-disclaimer { margin: 20px 0 0; color: var(--muted); font-size: .78rem; }
+  @media (max-width: 900px) {
+    .ce-grid, .ce-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .ce-widget { padding: 20px 16px; }
+    .ce-grid, .ce-results { grid-template-columns: 1fr; }
+  }
+</style>

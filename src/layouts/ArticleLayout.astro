@@ -4,6 +4,7 @@ import { articles, articleByHref } from '../data/articles';
 import ContentWithToc from '../components/ContentWithToc.astro';
 import AssuranceEmprunteurWidget from '../components/AssuranceEmprunteurWidget.astro';
 import DocumentsPretWidget from '../components/DocumentsPretWidget.astro';
+import CapaciteEmpruntWidget from '../components/CapaciteEmpruntWidget.astro';
 interface Props {
   frontmatter: { title: string; description: string; date: string; category?: string; seoTitle?: string; widget?: string };
 }
@@ -14,7 +15,7 @@ const publishedDate = new Date(`${frontmatter.date}T12:00:00Z`).toLocaleDateStri
 const current = articleByHref(Astro.url.pathname);
 const seoTitle = frontmatter.seoTitle ?? current?.seoTitle ?? frontmatter.title;
 const relatedArticles = articles.filter((article) => article.href !== Astro.url.pathname);
-const hasWidget = frontmatter.widget === 'assurance-emprunteur' || frontmatter.widget === 'documents-pret';
+const hasWidget = ['assurance-emprunteur', 'documents-pret', 'capacite-emprunt'].includes(frontmatter.widget ?? '');
 const widgetMarker = /<div data-widget-slot[^>]*><[/]div>/;
 let introHtml = '';
 let bodyHtml = '';
@@ -47,6 +48,7 @@ if (hasWidget) {
           {introHtml && <div class='article-intro' set:html={introHtml} />}
           {frontmatter.widget === 'assurance-emprunteur' && <AssuranceEmprunteurWidget />}
           {frontmatter.widget === 'documents-pret' && <DocumentsPretWidget />}
+          {frontmatter.widget === 'capacite-emprunt' && <CapaciteEmpruntWidget />}
           <ContentWithToc><Fragment set:html={bodyHtml} /></ContentWithToc>
         </>
       ) : (
