@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Frais de garantie d’un prêt immobilier : caution, hypothèque et coût',
+    seoTitle: 'Frais de garantie prêt immobilier : caution ou hypothèque',
+    href: '/blog/frais-garantie-pret-immobilier/',
+    category: 'Financement',
+    description: 'Frais de garantie prêt immobilier : coût de la caution et de l’hypothèque, restitution, mainlevée et exemples chiffrés pour comparer.',
+    date: '2026-12-26',
+  },
+  {
     title: 'Capacité d’emprunt : calcul, simulateur et conseils',
     seoTitle: 'Capacité d’emprunt : calcul et simulateur gratuit',
     href: '/blog/capacite-emprunt/',
