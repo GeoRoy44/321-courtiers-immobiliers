@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Conditions du PTZ : qui peut en bénéficier, plafonds et zones',
+    seoTitle: 'Conditions du PTZ : qui peut en bénéficier ?',
+    href: '/blog/conditions-ptz/',
+    category: 'Financement',
+    description: 'Conditions du PTZ : primo-accédant, plafond de ressources, zones A à C, neuf et ancien avec travaux, montant et durée. Tableaux officiels et vérificateur.',
+    date: '2026-12-26',
+  },
+  {
     title: 'Frais de garantie d’un prêt immobilier : caution, hypothèque et coût',
     seoTitle: 'Frais de garantie prêt immobilier : caution ou hypothèque',
     href: '/blog/frais-garantie-pret-immobilier/',

@@ -1,0 +1,128 @@
+---
+const zones = [
+  { value: 'A', label: 'Zone A ou A bis' },
+  { value: 'B1', label: 'Zone B1' },
+  { value: 'B2', label: 'Zone B2' },
+  { value: 'C', label: 'Zone C' },
+];
+const persons = [1, 2, 3, 4, 5, 6, 7, 8];
+const zoneUrl = 'https://www.service-public.gouv.fr/simulateur/calcul/zonePTZ';
+const sourceUrl = 'https://www.economie.gouv.fr/particuliers/gerer-mon-argent/emprunter-et-sassurer/pret-taux-zero-ptz-tout-ce-quil-faut-savoir';
+---
+<section class='pw-widget' data-ptz-widget aria-labelledby='pw-title'>
+  <h2 class='pw-title' id='pw-title'>Vérifiez votre éligibilité au PTZ</h2>
+  <p class='pw-lead'>Renseignez votre projet pour voir le plafond, la tranche et le montant maximal indicatif. Rien n’est enregistré : le calcul se fait dans votre navigateur.</p>
+
+  <form class='pw-form' data-pw-form novalidate>
+    <div class='pw-grid'>
+      <label class='pw-field'>Primo-accédant ?
+        <select name='primo'>
+          <option value='oui'>Oui, pas propriétaire depuis 2 ans</option>
+          <option value='exception'>Non, mais je relève d’une exception</option>
+          <option value='non'>Non</option>
+        </select>
+      </label>
+      <label class='pw-field'>Type de logement
+        <select name='project'>
+          <option value='neuf-collectif'>Appartement neuf (collectif)</option>
+          <option value='neuf-maison'>Maison individuelle neuve</option>
+          <option value='ancien'>Ancien avec travaux</option>
+        </select>
+      </label>
+      <label class='pw-field'>Zone de la commune
+        <select name='zone'>
+          {zones.map((item) => <option value={item.value} selected={item.value === 'B1'}>{item.label}</option>)}
+        </select>
+      </label>
+      <label class='pw-field'>Personnes occupant le logement
+        <select name='persons'>
+          {persons.map((count) => <option value={String(count)} selected={count === 2}>{count === 8 ? '8 ou plus' : String(count)}</option>)}
+        </select>
+      </label>
+      <label class='pw-field'>Revenu fiscal de référence N-2 du foyer (€)
+        <input type='number' name='income' min='0' step='500' inputmode='numeric' />
+      </label>
+      <label class='pw-field'>Coût total de l’opération TTC (€)
+        <input type='number' name='cost' min='0' step='1000' inputmode='numeric' />
+      </label>
+    </div>
+    <label class='pw-check' data-pw-works hidden><input type='checkbox' name='works25' /> Les travaux représentent au moins 25 % du coût total</label>
+  </form>
+
+  <div class='pw-result' data-pw-result aria-live='polite'></div>
+
+  <p class='pw-disclaimer'>Estimation indicative fondée sur les barèmes d’<a href={sourceUrl}>economie.gouv.fr</a>, à la date du 26 décembre 2026. Le montant réel dépend aussi des autres prêts qui financent le projet et de l’analyse de votre prêteur. Pour connaître la zone d’une commune, utilisez le <a href={zoneUrl}>simulateur de Service-Public</a>. Ce n’est ni une offre de crédit ni un conseil personnalisé.</p>
+</section>
+
+<script>
+  import { evaluatePtz } from '../lib/ptz-eligibilite';
+  import type { Primo, Project, Zone } from '../lib/ptz-eligibilite';
+
+  function init(root: HTMLElement): void {
+    const form = root.querySelector<HTMLFormElement>('[data-pw-form]');
+    const result = root.querySelector<HTMLElement>('[data-pw-result]');
+    const works = root.querySelector<HTMLElement>('[data-pw-works]');
+    if (!form || !result || !works) return;
+
+    const value = (name: string): string => (form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement).value;
+
+    const render = (): void => {
+      const project = value('project') as Project;
+      works.hidden = project !== 'ancien';
+      const outcome = evaluatePtz({
+        primo: value('primo') as Primo,
+        project,
+        works25: (form.elements.namedItem('works25') as HTMLInputElement).checked,
+        zone: value('zone') as Zone,
+        persons: Number(value('persons')),
+        income: Number(value('income')),
+        cost: Number(value('cost')),
+      });
+      result.textContent = '';
+      result.className = `pw-result pw-${outcome.status}`;
+      const heading = document.createElement('h3');
+      heading.textContent = outcome.headline;
+      result.appendChild(heading);
+      if (outcome.lines.length > 0) {
+        const list = document.createElement('ul');
+        list.className = 'pw-lines';
+        outcome.lines.forEach((line) => {
+          const item = document.createElement('li');
+          const label = document.createElement('strong');
+          label.textContent = `${line.label} : `;
+          item.appendChild(label);
+          item.appendChild(document.createTextNode(line.value));
+          list.appendChild(item);
+        });
+        result.appendChild(list);
+      }
+    };
+
+    form.addEventListener('input', render);
+    form.addEventListener('submit', (event: Event) => event.preventDefault());
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-ptz-widget]').forEach(init);
+</script>
+
+<style is:global>
+  .pw-widget { margin: 0 0 40px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--mist); }
+  .pw-title { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+  .pw-lead { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+  .pw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pw-field { display: block; color: var(--navy); font-size: .88rem; font-weight: 800; }
+  .pw-field select, .pw-field input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: #43525f; font: inherit; font-weight: 400; }
+  .pw-check { display: block; margin-top: 14px; color: #43525f; font-size: .92rem; }
+  .pw-check input { margin-right: 8px; }
+  .pw-result { margin: 20px 0 0; padding: 16px 18px; border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 12px; background: var(--paper); }
+  .pw-result h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .pw-refused { border-left-color: #b3472f; }
+  .pw-lines { margin: 0; padding-left: 20px; color: #43525f; font-size: .92rem; }
+  .pw-lines li { margin: 0 0 6px; }
+  .pw-disclaimer { margin: 20px 0 0; color: var(--muted); font-size: .78rem; }
+  @media (max-width: 600px) {
+    .pw-widget { padding: 20px 16px; }
+    .pw-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,35 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='280' viewBox='0 0 900 280' role='img' aria-labelledby='t d'>
+<title id='t'>Les cinq vérifications pour obtenir un PTZ</title>
+<desc id='d'>Cinq étapes : 1 primo-accédant, pas propriétaire de sa résidence principale depuis 2 ans. 2 résidence principale occupée au moins 8 mois par an. 3 revenus sous le plafond de la zone et du foyer. 4 zone A, B1, B2 ou C, l’ancien étant réservé aux zones B2 et C. 5 logement neuf partout ou ancien avec 25 % de travaux.</desc>
+<rect width='900' height='280' rx='18' fill='#f7f5f0'/>
+<text x='450' y='40' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='22' font-weight='800' fill='#102a43'>PTZ : cinq vérifications</text>
+<g font-family='Manrope, Arial, sans-serif' fill='#43525f' font-size='13'>
+<rect x='20' y='64' width='164' height='180' rx='14' fill='#e8f1ed' stroke='#376c5d' stroke-width='3'/>
+<text x='102' y='94' text-anchor='middle' font-size='20' font-weight='800' fill='#102a43'>1</text>
+<text x='102' y='122' text-anchor='middle' font-size='15' font-weight='800' fill='#102a43'>Primo-accédant</text>
+<text x='102' y='150' text-anchor='middle'>Pas propriétaire de sa</text>
+<text x='102' y='168' text-anchor='middle'>résidence principale</text>
+<text x='102' y='186' text-anchor='middle'>depuis 2 ans</text>
+<rect x='194' y='64' width='164' height='180' rx='14' fill='#e8f1ed' stroke='#376c5d' stroke-width='3'/>
+<text x='276' y='94' text-anchor='middle' font-size='20' font-weight='800' fill='#102a43'>2</text>
+<text x='276' y='122' text-anchor='middle' font-size='15' font-weight='800' fill='#102a43'>Résidence principale</text>
+<text x='276' y='150' text-anchor='middle'>Occupée au moins</text>
+<text x='276' y='168' text-anchor='middle'>8 mois par an</text>
+<rect x='368' y='64' width='164' height='180' rx='14' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='450' y='94' text-anchor='middle' font-size='20' font-weight='800' fill='#102a43'>3</text>
+<text x='450' y='122' text-anchor='middle' font-size='15' font-weight='800' fill='#102a43'>Revenus</text>
+<text x='450' y='150' text-anchor='middle'>Sous le plafond de</text>
+<text x='450' y='168' text-anchor='middle'>la zone et du foyer</text>
+<rect x='542' y='64' width='164' height='180' rx='14' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='624' y='94' text-anchor='middle' font-size='20' font-weight='800' fill='#102a43'>4</text>
+<text x='624' y='122' text-anchor='middle' font-size='15' font-weight='800' fill='#102a43'>Zone</text>
+<text x='624' y='150' text-anchor='middle'>A, B1, B2 ou C</text>
+<text x='624' y='168' text-anchor='middle'>Ancien : B2 et C</text>
+<rect x='716' y='64' width='164' height='180' rx='14' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='798' y='94' text-anchor='middle' font-size='20' font-weight='800' fill='#102a43'>5</text>
+<text x='798' y='122' text-anchor='middle' font-size='15' font-weight='800' fill='#102a43'>Logement</text>
+<text x='798' y='150' text-anchor='middle'>Neuf partout, ancien</text>
+<text x='798' y='168' text-anchor='middle'>avec 25 % de travaux</text>
+</g>
+<text x='450' y='268' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='12' fill='#5d6c78'>Sources : Notaires de France, economie.gouv.fr, Service-Public (décembre 2026)</text>
+</svg>
