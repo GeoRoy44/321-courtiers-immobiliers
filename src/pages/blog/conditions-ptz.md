@@ -28,7 +28,7 @@ Depuis le 1er avril 2025, le PTZ s’applique à l’ensemble du neuf sur le ter
 
 ## Qu’est-ce que le PTZ ?
 
-Le PTZ est un prêt aidé par l’État : vous remboursez le capital, sans intérêts, sans intérêts interca laires et sans frais de dossier ni d’expertise, d’après [Service-Public](https://www.service-public.gouv.fr/particuliers/vosdroits/F10871). Il finance une partie de l’achat ou de la construction de votre résidence principale, en complément d’un autre prêt immobilier.
+Le PTZ est un prêt aidé par l’État : vous remboursez le capital, sans intérêts (y compris intercalaires) et sans frais de dossier ni d’expertise, d’après [Service-Public](https://www.service-public.gouv.fr/particuliers/vosdroits/F10871). Il finance une partie de l’achat ou de la construction de votre résidence principale, en complément d’un autre prêt immobilier.
 
 Seuls les établissements qui ont signé une convention avec l’État, comme certaines banques, peuvent l’accorder. Service-Public précise qu’un seul PTZ est accordé pour une même opération dans l’ancien.
 
@@ -71,7 +71,7 @@ Vos revenus doivent rester sous un plafond qui varie selon la zone du logement e
 
 ## Quels logements sont éligibles au PTZ ?
 
-Depuis le 1er avril 2025, et jusqu’au 31 décembre 2027, le PTZ peut financer un logement neuf, appartement en immeuble collectif ou maison individuelle, partout en France, quelle que soit la zone, d’après Notaires de France. Service-Public définit le neuf comme un logement achèvé depuis moins de 5 ans, en vue de sa première occupation.
+Depuis le 1er avril 2025, et jusqu’au 31 décembre 2027, le PTZ peut financer un logement neuf, appartement en immeuble collectif ou maison individuelle, partout en France, quelle que soit la zone, d’après Notaires de France. Service-Public définit le neuf comme un logement achevé depuis moins de 5 ans, en vue de sa première occupation.
 
 Dans l’ancien, le PTZ n’est possible que dans les communes de zones B2 et C, avec des travaux d’amélioration qui représentent au moins 25 % du coût total de l’opération. Il peut aussi financer le logement social que vous habitez. Le [ministère de la Transition écologique](https://www.ecologie.gouv.fr/acheter-investir-renover/pret-taux-zero) cite en outre la location-accession (PSLA) dans le parc social.
 
@@ -162,7 +162,7 @@ Les durées totales sont donc de 25, 20, 15 et 10 ans selon la tranche. En gén�
 
 ## PTZ 2026 et 2027 : jusqu’à quand ?
 
-Les conditions de cette page s’appliquent aux offres de PTZ émises entre le 1er avril 2025 et le 31 décembre 2027, d’après les textes cités par Notaires de France. Elles sont valables pour un projet mené en 2026 comme en 2027, sauf nouvelle loi de finances. Ce qui compte est la date d’émission de l’offre de prêt, pas celle de la visite ou du compromis.
+Les conditions de cette page s’appliquent aux offres de PTZ émises entre le 1er avril 2025 et le 31 décembre 2027, d’après les textes cités par Notaires de France. Elles sont valables pour un projet mené en 2026 comme en 2027, sauf nouvelle loi de finances. Ce qui compte est la date d’émission de l’offre de prêt, pas celle de la visite ou du compromis. Le budget 2027 prévoit une prolongation jusqu’en 2030 et de nouvelles ouvertures, détaillées dans notre page [PTZ 2027 : ce qui change](/blog/ptz-2027/).
 
 ## Simulation PTZ : estimer son montant
 

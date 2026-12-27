@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'PTZ 2027 : ce qui change avec le budget 2027',
+    seoTitle: 'PTZ 2027 : ce qui change, mesure par mesure',
+    href: '/blog/ptz-2027/',
+    category: 'Financement',
+    description: 'PTZ 2027 : prolongation jusqu’en 2030, PTZ parentalité, ancien pour les moins de 35 ans. Tableau des mesures, dates et statut au 27 décembre 2026.',
+    date: '2026-12-27',
+  },
+  {
     title: 'Prêt relais : fonctionnement, taux, simulation et alternatives',
     seoTitle: 'Prêt relais : fonctionnement, taux et simulation',
     href: '/blog/pret-relais/',
