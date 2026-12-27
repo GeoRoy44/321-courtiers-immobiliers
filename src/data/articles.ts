@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Prêt relais : fonctionnement, taux, simulation et alternatives',
+    seoTitle: 'Prêt relais : fonctionnement, taux et simulation',
+    href: '/blog/pret-relais/',
+    category: 'Financement',
+    description: 'Prêt relais : fonctionnement, conditions, calcul du montant, taux, coût et risques. Simulateur gratuit et alternatives pour acheter avant de vendre.',
+    date: '2026-12-27',
+  },
+  {
     title: 'Conditions du PTZ : qui peut en bénéficier, plafonds et zones',
     seoTitle: 'Conditions du PTZ : qui peut en bénéficier ?',
     href: '/blog/conditions-ptz/',
