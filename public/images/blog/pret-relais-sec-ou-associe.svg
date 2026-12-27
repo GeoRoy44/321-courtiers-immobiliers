@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='260' viewBox='0 0 900 260' role='img' aria-labelledby='t d'>
+<title id='t'>Prêt relais sec ou prêt relais associé</title>
+<desc id='d'>Si le nouveau bien coûte autant ou moins que l’ancien et qu’aucun crédit n’est en cours sur celui-ci, la banque propose un prêt relais sec. Sinon, elle propose un prêt relais associé ou adossé, complété par un prêt classique.</desc>
+<rect width='900' height='260' rx='18' fill='#f7f5f0'/>
+<g font-family='Manrope, Arial, sans-serif' text-anchor='middle'>
+<rect x='190' y='20' width='520' height='66' rx='14' fill='#e6f0f6' stroke='#1d5d8f' stroke-width='3'/>
+<text x='450' y='49' font-size='15' font-weight='800' fill='#102a43'>Le nouveau bien coûte-t-il autant ou moins que l’ancien</text>
+<text x='450' y='70' font-size='15' font-weight='800' fill='#102a43'>et n’y a-t-il aucun crédit en cours sur celui-ci ?</text>
+<line x1='450' y1='86' x2='250' y2='150' stroke='#5d6c78' stroke-width='3'/>
+<line x1='450' y1='86' x2='650' y2='150' stroke='#5d6c78' stroke-width='3'/>
+<text x='330' y='112' font-size='15' font-weight='800' fill='#376c5d'>Oui</text>
+<text x='580' y='112' font-size='15' font-weight='800' fill='#eb5e55'>Non</text>
+<rect x='80' y='150' width='340' height='80' rx='14' fill='#e8f1ed' stroke='#376c5d' stroke-width='3'/>
+<text x='250' y='182' font-size='18' font-weight='800' fill='#102a43'>Prêt relais sec</text>
+<text x='250' y='206' font-size='13' fill='#43525f'>Le relais finance l’achat, avec votre épargne</text>
+<rect x='480' y='150' width='340' height='80' rx='14' fill='#fbeae6' stroke='#eb5e55' stroke-width='3'/>
+<text x='650' y='182' font-size='18' font-weight='800' fill='#102a43'>Prêt relais associé ou adossé</text>
+<text x='650' y='206' font-size='13' fill='#43525f'>Relais, plus un prêt classique pour le reste</text>
+<text x='450' y='250' font-size='12' fill='#5d6c78'>Sources : Crédit Agricole, Crédit Mutuel, BNP Paribas Immobilier (décembre 2026)</text>
+</g>
+</svg>

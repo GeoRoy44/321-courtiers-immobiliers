@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='300' viewBox='0 0 900 300' role='img' aria-labelledby='t d'>
+<title id='t'>Intérêts d’un prêt relais de 130 000 euros selon la franchise et la durée</title>
+<desc id='d'>À 4,5 %, les intérêts en franchise partielle sont de 5 850 euros à 12 mois, 8 775 euros à 18 mois et 11 700 euros à 24 mois. En franchise totale, ils sont de 5 972, 9 060 et 12 219 euros.</desc>
+<rect width='900' height='300' rx='18' fill='#f7f5f0'/>
+<g font-family='Manrope, Arial, sans-serif'>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='800' fill='#102a43'>Intérêts d’un relais de 130 000 € à 4,5 %</text>
+<rect x='290' y='50' width='16' height='16' fill='#376c5d'/>
+<text x='312' y='63' font-size='13' fill='#43525f'>Franchise partielle</text>
+<rect x='470' y='50' width='16' height='16' fill='#1d5d8f'/>
+<text x='492' y='63' font-size='13' fill='#43525f'>Franchise totale</text>
+<line x1='80' y1='240' x2='820' y2='240' stroke='#5d6c78' stroke-width='2'/>
+<rect x='135' y='174.5' width='60' height='65.5' fill='#376c5d'/>
+<rect x='205' y='173.1' width='60' height='66.9' fill='#1d5d8f'/>
+<rect x='385' y='141.7' width='60' height='98.3' fill='#376c5d'/>
+<rect x='455' y='138.5' width='60' height='101.5' fill='#1d5d8f'/>
+<rect x='635' y='109' width='60' height='131' fill='#376c5d'/>
+<rect x='705' y='103.1' width='60' height='136.9' fill='#1d5d8f'/>
+<g font-size='13' font-weight='800' fill='#102a43' text-anchor='middle'>
+<text x='165' y='168'>5 850 €</text>
+<text x='235' y='167'>5 972 €</text>
+<text x='415' y='135'>8 775 €</text>
+<text x='485' y='132'>9 060 €</text>
+<text x='665' y='103'>11 700 €</text>
+<text x='735' y='97'>12 219 €</text>
+</g>
+<g font-size='14' fill='#43525f' text-anchor='middle'>
+<text x='200' y='262'>Vente à 12 mois</text>
+<text x='450' y='262'>Vente à 18 mois</text>
+<text x='700' y='262'>Vente à 24 mois</text>
+</g>
+<text x='450' y='288' text-anchor='middle' font-size='12' fill='#5d6c78'>Exemple inventé, hors assurance et frais · Intérêts capitalisés en franchise totale (Action Logement, Pretto)</text>
+</g>
+</svg>

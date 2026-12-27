@@ -116,6 +116,10 @@ Le montant d’un prêt relais se calcule en appliquant un pourcentage à la val
 
 Reste à savoir quel pourcentage la banque retiendra, et là, il n’y a pas de règle unique. [Crédit Agricole](https://e-immobilier.credit-agricole.fr/conseils/travaux/le-pret-relais-pour-quoi-faire) parle de 50 à 80 % de la valeur, avec 70 % en moyenne, et précise que chaque banque fixe librement ce taux selon le marché local, la signature ou non d’un compromis et votre solvabilité. Crédit Mutuel donne la même fourchette, avec 70 % le plus souvent. BNP Paribas Immobilier annonce plutôt 50 à 70 % en moyenne.
 
+![Formule du prêt relais : valeur estimée × pourcentage retenu − capital restant dû = prêt relais, soit 300 000 € × 70 % − 80 000 € = 130 000 €](/images/blog/pret-relais-formule-calcul.svg)
+
+*Illustration originale 321 Courtiers Immobiliers, libre de droit (CC0). Formule et exemple d’après [Crédit Mutuel](https://www.creditmutuel.fr/fr/particuliers/credits/decouvrir-pret-relais-immobilier.html) ; fourchette de pourcentage d’après [Crédit Agricole](https://e-immobilier.credit-agricole.fr/conseils/travaux/le-pret-relais-pour-quoi-faire).*
+
 ### Un exemple chiffré
 
 Prenons un appartement estimé à 300 000 €, sur lequel il vous reste 80 000 € de crédit à rembourser (chiffres inventés). Voici ce que donne le calcul selon le pourcentage de la banque :
@@ -192,6 +196,10 @@ Reprenons le prêt relais de 130 000 € de notre exemple, avec un taux de 4,5 %
 
 </div>
 
+![Histogramme des intérêts d’un prêt relais de 130 000 € à 4,5 % selon la franchise et la durée avant la vente : 5 850 et 5 972 € à 12 mois, 8 775 et 9 060 € à 18 mois, 11 700 et 12 219 € à 24 mois](/images/blog/pret-relais-cout-franchise.svg)
+
+*Illustration originale 321 Courtiers Immobiliers, libre de droit (CC0). Calcul sur un exemple inventé ; principe de capitalisation des intérêts d’après [Action Logement](https://www.actionlogement.fr/guides/acheter-un-bien-immobilier/credits-relais-fonctionnement) et [Pretto](https://www.pretto.fr/pret-immobilier/type-prets/pret-relais/).*
+
 En franchise partielle, c’est 487,50 € d’intérêts par mois. Dans le tableau, les intérêts de la franchise totale sont capitalisés chaque mois : certaines banques calculent autrement, et l’écart réel dépend de votre contrat. Plus la vente tarde, plus l’écart grimpe : c’est la différence entre se laisser de la souplesse maintenant et payer plus cher à l’arrivée.
 
 Pour savoir si ce coût vaut le confort d’acheter avant de vendre, c’est le total qui compte, pas la mensualité. Si vous passez par un courtier pour négocier ce taux, ses honoraires font aussi partie de l’addition : le [prix d’un courtier immobilier](/blog/prix-courtier-immobilier/) dépend de la façon dont il est rémunéré, et il vaut mieux le connaître avant de signer le mandat.
@@ -230,6 +238,10 @@ Pendant la période de relais, vous payez deux choses à la fois : les intérêt
 | Fréquence | Plus rare | La plus courante |
 
 </div>
+
+![Arbre de décision : si le nouveau bien coûte autant ou moins que l’ancien et qu’aucun crédit n’est en cours, prêt relais sec ; sinon, prêt relais associé ou adossé](/images/blog/pret-relais-sec-ou-associe.svg)
+
+*Illustration originale 321 Courtiers Immobiliers, libre de droit (CC0). Sources : [Crédit Agricole](https://e-immobilier.credit-agricole.fr/conseils/travaux/le-pret-relais-pour-quoi-faire), [Crédit Mutuel](https://www.creditmutuel.fr/fr/particuliers/credits/decouvrir-pret-relais-immobilier.html) et [BNP Paribas Immobilier](https://logement.bnpparibas.fr/comprendre/guide/financement/tout-savoir-sur-le-pret-relais).*
 
 ### Un exemple de prêt adossé
 
