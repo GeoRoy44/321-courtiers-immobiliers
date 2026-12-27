@@ -71,7 +71,7 @@ Les revenus financiers et fonciers peuvent aussi entrer dans le calcul. Pour les
 
 ### Quelles charges comptent dans le calcul ?
 
-Toutes celles qui viennent d’un prêt. Les charges annuelles d’emprunt comprennent le remboursement du capital, les intérêts et l’assurance. Surtout, la banque prend en compte l’ensemble de vos prêts, à l’exception de certains crédits relais. Un crédit à la consommation en cours pèse donc dans le calcul.
+Toutes celles qui viennent d’un prêt. Les charges annuelles d’emprunt comprennent le remboursement du capital, les intérêts et l’assurance. Surtout, la banque prend en compte l’ensemble de vos prêts, à l’exception de certains [crédits relais](/blog/pret-relais/), dont le HCSF exclut le capital du calcul du taux d’effort. Un crédit à la consommation en cours pèse donc dans le calcul.
 
 Un exemple tiré de la FAQ du HCSF montre l’effet sur un cas concret. Avec 50 000 € de revenus annuels et un crédit immobilier de 17 000 € de charges par an sur 20 ans, le taux d’effort est de 34 %. Si l’emprunteur a en plus un crédit à la consommation de 1 000 € par an sur 5 ans, il passe à 36 % pendant ces cinq années et dépasse la limite.
 

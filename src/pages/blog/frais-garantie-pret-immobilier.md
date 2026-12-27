@@ -121,7 +121,7 @@ La banque choisit souvent la garantie, mais vous gardez des leviers :
 - **Comparer le TAEG.** Les frais de garantie y sont intégrés : deux offres à même taux nominal peuvent avoir un coût réel différent.
 - **Vérifier votre éligibilité à la caution.** Elle est souvent la moins chère, mais son accès dépend du profil.
 - **Demander l’hypothèque légale spéciale** si vous achetez un bien existant et que la banque exige une garantie notariée : elle coûte moins qu’une hypothèque conventionnelle.
-- **Anticiper la revente.** Si vous comptez revendre dans quelques années, la mainlevée d’une hypothèque pèse dans le calcul.
+- **Anticiper la revente.** Si vous comptez revendre dans quelques années, la mainlevée d’une hypothèque pèse dans le calcul. Si vous achetez avant de vendre, le [prêt relais](/blog/pret-relais/) se garantit souvent autrement, par une promesse d’affectation hypothécaire plutôt que par une hypothèque ou une caution, selon Crédit Mutuel et Crédit Agricole.
 - **Faire comparer plusieurs banques.** Un courtier peut présenter le dossier à plusieurs établissements : lisez notre guide sur le [prix d’un courtier immobilier](/blog/prix-courtier-immobilier/) avant de signer un mandat, puis notre comparatif [courtier ou banque](/blog/courtier-ou-banque-pret-immobilier/).
 
 Pour une aide près de chez vous, consultez [l’annuaire des courtiers](/annuaire-courtiers-pret-immobilier/) ou les listes de [Nantes](/courtier-pret-immobilier-nantes/), [Rennes](/courtier-pret-immobilier-rennes/) et [Reims](/courtier-pret-immobilier-reims/), non exhaustives et sans classement.

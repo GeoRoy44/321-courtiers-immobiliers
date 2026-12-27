@@ -19,7 +19,7 @@ Une estimation ne vaut pas accord de financement : la banque examine la solvabil
 
 Pour préparer l’échange, distinguez l’épargne que vous souhaitez mobiliser de celle que vous préférez conserver. Demandez au prêteur quels frais devront être payés sur vos fonds propres et à quelle date l’argent sera nécessaire.
 
-Si votre apport dépend de la vente d’un logement, exposez-le dès le départ. Faites étudier le calendrier de vente et d’achat, les charges pendant la transition et un scénario dans lequel la vente prend plus de temps que prévu. Ne traitez pas un produit de vente attendu comme une somme déjà disponible.
+Si votre apport dépend de la vente d’un logement, exposez-le dès le départ : c’est le cas typique du [prêt relais](/blog/pret-relais/), qui avance une partie du prix de vente. Faites étudier le calendrier de vente et d’achat, les charges pendant la transition et un scénario dans lequel la vente prend plus de temps que prévu. Ne traitez pas un produit de vente attendu comme une somme déjà disponible.
 
 ## Taux nominal, TAEG et coût total : que comparer ?
 
