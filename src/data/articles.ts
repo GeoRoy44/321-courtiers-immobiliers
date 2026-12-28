@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Taux d’usure : définition, plafonds en vigueur et effets',
+    seoTitle: 'Taux d’usure : définition et plafonds en vigueur',
+    href: '/blog/taux-usure/',
+    category: 'Financement',
+    description: 'Taux d’usure : définition, plafonds par durée, calcul trimestriel et effets sur un prêt immobilier. Source Banque de France, mise à jour trimestrielle.',
+    date: '2026-12-28',
+  },
+  {
     title: 'PTZ 2027 : ce qui change avec le budget 2027',
     seoTitle: 'PTZ 2027 : ce qui change, mesure par mesure',
     href: '/blog/ptz-2027/',

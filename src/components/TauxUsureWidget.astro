@@ -1,0 +1,153 @@
+---
+const years = Array.from({ length: 26 }, (_, index) => index + 5);
+const bdfUrl = 'https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/credit/taux-usure';
+---
+<section class='uw-widget' data-usure-widget aria-labelledby='uw-title'>
+  <h2 class='uw-title' id='uw-title'>Votre TAEG passe-t-il sous le taux d’usure ?</h2>
+  <p class='uw-lead'>Saisissez les chiffres de votre offre : le simulateur estime votre TAEG, le compare au plafond de votre durée et, si besoin, indique l’assurance ou le taux à ne pas dépasser. Rien n’est enregistré, tout se passe dans votre navigateur.</p>
+
+  <form class='uw-form' data-uw-form novalidate>
+    <div class='uw-grid'>
+      <label class='uw-field'>Montant emprunté (€)
+        <input type='number' name='amount' min='0' step='1000' inputmode='numeric' />
+      </label>
+      <label class='uw-field'>Durée du prêt
+        <select name='years'>
+          {years.map((item) => <option value={String(item)} selected={item === 20}>{item} ans</option>)}
+        </select>
+      </label>
+      <label class='uw-field'>Type de taux
+        <select name='rateType'>
+          <option value='fixe' selected>Taux fixe</option>
+          <option value='variable'>Taux variable</option>
+        </select>
+      </label>
+      <label class='uw-field'>Taux nominal annuel (%)
+        <input type='number' name='rate' min='0' step='0.01' inputmode='decimal' />
+      </label>
+      <label class='uw-field'>Assurance emprunteur : coût annuel (% du capital)
+        <input type='number' name='insurance' min='0' step='0.01' inputmode='decimal' />
+      </label>
+      <label class='uw-field'>Frais de dossier (€)
+        <input type='number' name='fileFees' min='0' step='100' inputmode='numeric' />
+      </label>
+      <label class='uw-field'>Frais de garantie (€)
+        <input type='number' name='guaranteeFees' min='0' step='100' inputmode='numeric' />
+      </label>
+      <label class='uw-field'>Frais de courtage (€)
+        <input type='number' name='brokerFees' min='0' step='100' inputmode='numeric' />
+      </label>
+    </div>
+  </form>
+
+  <div class='uw-result' data-uw-result aria-live='polite'></div>
+
+  <p class='uw-disclaimer'><span data-uw-source></span> Les plafonds en vigueur se vérifient sur la page <a href={bdfUrl}>Taux de l’usure de la Banque de France</a>. Estimation indicative qui suppose une assurance calculée sur le capital initial et des frais payés à la signature : le TAEG de votre offre de prêt fait foi. Ce n’est ni une offre de crédit ni un conseil personnalisé.</p>
+</section>
+
+<script>
+  import { periodFor } from '../data/taux-usure';
+  import { evaluateUsury } from '../lib/taux-usure';
+  import type { RateType } from '../lib/taux-usure';
+
+  function init(root: HTMLElement): void {
+    const form = root.querySelector<HTMLFormElement>('[data-uw-form]');
+    const result = root.querySelector<HTMLElement>('[data-uw-result]');
+    const source = root.querySelector<HTMLElement>('[data-uw-source]');
+    if (!form || !result || !source) return;
+
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+    const { period, expired } = periodFor(today);
+
+    source.textContent = '';
+    source.appendChild(document.createTextNode(`Plafonds du ${period.label}, valables du ${period.from.split('-').reverse().join('/')} au ${period.to.split('-').reverse().join('/')} (source : `));
+    const link = document.createElement('a');
+    link.href = period.sourceUrl;
+    link.textContent = period.sourceLabel;
+    source.appendChild(link);
+    source.appendChild(document.createTextNode(').'));
+
+    const field = (name: string): HTMLInputElement | HTMLSelectElement => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+    const required = (name: string): number => {
+      const raw = field(name).value.trim();
+      return raw === '' ? Number.NaN : Number(raw);
+    };
+    const optional = (name: string): number => {
+      const raw = field(name).value.trim();
+      return raw === '' ? 0 : Number(raw);
+    };
+
+    const render = (): void => {
+      const outcome = evaluateUsury({
+        amount: required('amount'),
+        years: required('years'),
+        rateType: field('rateType').value as RateType,
+        rate: required('rate'),
+        insurance: optional('insurance'),
+        fileFees: optional('fileFees'),
+        guaranteeFees: optional('guaranteeFees'),
+        brokerFees: optional('brokerFees'),
+      }, period, expired);
+
+      result.textContent = '';
+      result.className = `uw-result uw-${outcome.status}`;
+
+      const heading = document.createElement('h3');
+      heading.textContent = outcome.headline;
+      result.appendChild(heading);
+
+      if (outcome.warnings.length > 0) {
+        const warnings = document.createElement('ul');
+        warnings.className = 'uw-warnings';
+        outcome.warnings.forEach((text) => {
+          const item = document.createElement('li');
+          item.textContent = text;
+          warnings.appendChild(item);
+        });
+        result.appendChild(warnings);
+      }
+
+      if (outcome.lines.length > 0) {
+        const list = document.createElement('ul');
+        list.className = 'uw-lines';
+        outcome.lines.forEach((line) => {
+          const item = document.createElement('li');
+          const label = document.createElement('strong');
+          label.textContent = `${line.label} : `;
+          item.appendChild(label);
+          item.appendChild(document.createTextNode(line.value));
+          list.appendChild(item);
+        });
+        result.appendChild(list);
+      }
+    };
+
+    form.addEventListener('input', render);
+    form.addEventListener('submit', (event: Event) => event.preventDefault());
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-usure-widget]').forEach(init);
+</script>
+
+<style is:global>
+  .uw-widget { margin: 0 0 40px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--mist); }
+  .uw-title { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+  .uw-lead { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+  .uw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .uw-field { display: block; color: var(--navy); font-size: .88rem; font-weight: 800; }
+  .uw-field select, .uw-field input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: #43525f; font: inherit; font-weight: 400; }
+  .uw-result { margin: 20px 0 0; padding: 16px 18px; border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 12px; background: var(--paper); }
+  .uw-result h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .uw-ok { border-left-color: #1f7a4d; }
+  .uw-close { border-left-color: #b7791f; }
+  .uw-over { border-left-color: #c0392b; }
+  .uw-warnings { margin: 0 0 10px; padding: 10px 14px 10px 30px; border-radius: 8px; background: #fbeae6; color: #8a2f1b; font-size: .9rem; }
+  .uw-lines { margin: 0; padding-left: 20px; color: #43525f; font-size: .92rem; }
+  .uw-lines li { margin: 0 0 6px; }
+  .uw-disclaimer { margin: 20px 0 0; color: var(--muted); font-size: .78rem; }
+  @media (max-width: 600px) {
+    .uw-widget { padding: 20px 16px; }
+    .uw-grid { grid-template-columns: 1fr; }
+  }
+</style>
