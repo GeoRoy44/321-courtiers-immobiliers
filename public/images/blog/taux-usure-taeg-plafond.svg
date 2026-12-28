@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-labelledby="t d">
+<title id="t">Ce qui compose le TAEG, comparé au plafond du taux d’usure</title>
+<desc id="d">Schéma illustratif : une barre représente le TAEG d’une offre de prêt, composée du taux nominal, de l’assurance, des frais de dossier, de la garantie et du courtage. Une ligne verticale représente le plafond du taux d’usure, que la barre ne doit pas dépasser.</desc>
+<rect width="900" height="380" fill="#F1F3F3"/>
+<text x="40" y="48" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#1E2424">Le TAEG additionne tous les coûts du prêt</text>
+<text x="40" y="76" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1E2424">Il doit rester sous le plafond du taux d’usure de votre catégorie de prêt.</text>
+<text x="40" y="132" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1E2424">TAEG de votre offre</text>
+<rect x="40" y="148" width="370" height="64" fill="#0C4023"/>
+<rect x="410" y="148" width="120" height="64" fill="#2F6B4F"/>
+<rect x="530" y="148" width="60" height="64" fill="#6FA58A"/>
+<rect x="590" y="148" width="70" height="64" fill="#A9C9B8"/>
+<rect x="660" y="148" width="50" height="64" fill="#C9DDD1"/>
+<text x="225" y="187" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#F1F3F3">Taux nominal</text>
+<line x1="780" y1="108" x2="780" y2="252" stroke="#EB5E55" stroke-width="4" stroke-dasharray="10 6"/>
+<text x="780" y="98" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#EB5E55">Plafond (taux d’usure)</text>
+<text x="745" y="236" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1E2424">marge</text>
+<rect x="40" y="288" width="18" height="18" fill="#0C4023"/>
+<text x="66" y="302" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1E2424">Intérêts (taux nominal)</text>
+<rect x="250" y="288" width="18" height="18" fill="#2F6B4F"/>
+<text x="276" y="302" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1E2424">Assurance</text>
+<rect x="390" y="288" width="18" height="18" fill="#6FA58A"/>
+<text x="416" y="302" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1E2424">Frais de dossier</text>
+<rect x="580" y="288" width="18" height="18" fill="#A9C9B8"/>
+<text x="606" y="302" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1E2424">Garantie</text>
+<rect x="720" y="288" width="18" height="18" fill="#C9DDD1"/>
+<text x="746" y="302" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1E2424">Courtage</text>
+<text x="40" y="350" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1E2424">Schéma illustratif : les proportions n’ont pas de valeur chiffrée. 321 Courtiers Immobiliers, libre de droit (CC0).</text>
+</svg>

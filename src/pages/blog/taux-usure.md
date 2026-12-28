@@ -22,8 +22,6 @@ Le taux d’usure fixe le plafond au-delà duquel une banque ne peut pas vous pr
 
 Cette page explique ce qu’il recouvre, comment il est fixé et à quels prêts il s’applique. Les plafonds en vigueur figurent dans un tableau daté, avec le lien vers la source officielle, et sont mis à jour à chaque trimestre. Si votre projet est en cours, gardez aussi sous la main votre [capacité d’emprunt](/blog/capacite-emprunt/) : elle et le plafond se vérifient ensemble.
 
-<p class='notice'><strong>Mis à jour le 28 décembre 2026.</strong> Les plafonds affichés sont ceux du 4e trimestre 2026, valables jusqu’au 31 décembre. Les plafonds du 1er trimestre 2027 seront ajoutés à leur publication par la Banque de France. Ils changent à chaque trimestre : vérifiez la période de validité indiquée.</p>
-
 <div data-widget-slot></div>
 
 ## Qu’est-ce que le taux d’usure ?
@@ -41,6 +39,10 @@ Le TAEG comprend le taux d’intérêt nominal, celui qui sert à calculer les i
 - les coûts d’assurance et de garanties obligatoires.
 
 Concrètement, deux offres au même taux nominal n’ont pas le même TAEG si l’assurance ou les frais diffèrent. Pour comparer des offres, regardez le TAEG, pas seulement le taux d’intérêt : nous détaillons les postes de coût dans notre [guide du prêt immobilier](/blog/pret-immobilier/) et dans l’article sur les [frais de garantie](/blog/frais-garantie-pret-immobilier/).
+
+![Schéma de la composition du TAEG : intérêts, assurance, frais de dossier, garantie et courtage, comparés au plafond du taux d’usure](/images/blog/taux-usure-taeg-plafond.svg)
+
+*Illustration originale 321 Courtiers Immobiliers, libre de droit (CC0). Sources des règles : [Banque de France](https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/credit/taux-usure), [economie.gouv.fr](https://www.economie.gouv.fr/particuliers/gerer-mon-argent/emprunter-et-sassurer/pret-ce-quil-faut-savoir-sur-le-taux-dusure) et [Service-Public](https://www.service-public.gouv.fr/particuliers/actualites/A17054).*
 
 ### Un plafond, mais plusieurs taux
 
