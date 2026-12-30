@@ -1,0 +1,139 @@
+---
+const taxUrl = 'https://www.impots.gouv.fr/droits-denregistrement';
+const anilUrl = 'https://www.anil.org/outils/outils-de-calcul/frais-dacquisition-dits-frais-de-notaire/';
+---
+<section class='fn-widget' data-notaire-widget aria-labelledby='fn-title'>
+  <h2 class='fn-title' id='fn-title'>Simulez vos frais de notaire 2027</h2>
+  <p class='fn-lead'>Renseignez le prix du bien : le simulateur calcule les droits, la rémunération du notaire et le total, puis le surcoût de la hausse du taux départemental. Rien n’est enregistré, tout se passe dans votre navigateur.</p>
+
+  <form class='fn-form' data-fn-form novalidate>
+    <div class='fn-grid'>
+      <label class='fn-field'>Prix du bien (€)
+        <input type='number' name='price' min='0' step='1000' inputmode='numeric' />
+      </label>
+      <label class='fn-field'>Type de bien
+        <select name='type'>
+          <option value='ancien' selected>Ancien</option>
+          <option value='neuf'>Neuf, acheté à un professionnel</option>
+        </select>
+      </label>
+      <label class='fn-field'>Taux départemental
+        <select name='department'>
+          <option value='5' selected>5 % (cas le plus fréquent)</option>
+          <option value='4.5'>4,5 %</option>
+        </select>
+      </label>
+      <label class='fn-field'>Primo-accédant
+        <select name='firstTime'>
+          <option value='no' selected>Non</option>
+          <option value='yes'>Oui, pour ma résidence principale</option>
+        </select>
+      </label>
+      <label class='fn-field'>Mobilier vendu avec le bien (€, facultatif)
+        <input type='number' name='furniture' min='0' step='500' inputmode='numeric' />
+      </label>
+      <label class='fn-field'>Débours et formalités (€, facultatif)
+        <input type='number' name='disbursements' min='0' step='100' inputmode='numeric' />
+      </label>
+    </div>
+  </form>
+
+  <div class='fn-result' data-fn-result aria-live='polite'></div>
+
+  <p class='fn-disclaimer'>Taux et barème : <a href='https://www.notaires.fr/fr/immobilier-fiscalite/financement/les-frais-dacquisition'>Notaires de France</a>. Le taux de votre département se vérifie sur <a href={taxUrl}>impots.gouv.fr</a> et le calcul sur l’<a href={anilUrl}>outil de l’ANIL</a>. Estimation indicative qui n’inclut pas la remise éventuelle du notaire : ce n’est ni un devis ni un conseil personnalisé.</p>
+</section>
+
+<script>
+  import { notaryRules } from '../data/frais-notaire';
+  import { evaluateNotaryFees } from '../lib/frais-notaire';
+  import type { DepartmentRate, PropertyType } from '../lib/frais-notaire';
+
+  function init(root: HTMLElement): void {
+    const form = root.querySelector<HTMLFormElement>('[data-fn-form]');
+    const result = root.querySelector<HTMLElement>('[data-fn-result]');
+    if (!form || !result) return;
+
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+    const expired = today > notaryRules.validUntil;
+    const field = (name: string): HTMLInputElement | HTMLSelectElement => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+    const numeric = (name: string): number => {
+      const raw = field(name).value.trim();
+      return raw === '' ? Number.NaN : Number(raw);
+    };
+
+    const render = (): void => {
+      const type = field('type').value as PropertyType;
+      const isNew = type === 'neuf';
+      field('department').disabled = isNew;
+      field('firstTime').disabled = isNew;
+
+      const outcome = evaluateNotaryFees({
+        price: numeric('price'),
+        type,
+        department: field('department').value as DepartmentRate,
+        firstTimeBuyer: field('firstTime').value === 'yes',
+        furniture: numeric('furniture'),
+        disbursements: numeric('disbursements'),
+      }, expired);
+
+      result.textContent = '';
+      result.className = `fn-result fn-${outcome.status}`;
+
+      const heading = document.createElement('h3');
+      heading.textContent = outcome.headline;
+      result.appendChild(heading);
+
+      if (outcome.warnings.length > 0) {
+        const warnings = document.createElement('ul');
+        warnings.className = 'fn-warnings';
+        outcome.warnings.forEach((text) => {
+          const item = document.createElement('li');
+          item.textContent = text;
+          warnings.appendChild(item);
+        });
+        result.appendChild(warnings);
+      }
+
+      if (outcome.lines.length > 0) {
+        const list = document.createElement('ul');
+        list.className = 'fn-lines';
+        outcome.lines.forEach((line) => {
+          const item = document.createElement('li');
+          const label = document.createElement('strong');
+          label.textContent = `${line.label} : `;
+          item.appendChild(label);
+          item.appendChild(document.createTextNode(line.value));
+          list.appendChild(item);
+        });
+        result.appendChild(list);
+      }
+    };
+
+    form.addEventListener('input', render);
+    form.addEventListener('submit', (event: Event) => event.preventDefault());
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-notaire-widget]').forEach(init);
+</script>
+
+<style is:global>
+  .fn-widget { margin: 0 0 40px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--mist); }
+  .fn-title { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+  .fn-lead { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+  .fn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .fn-field { display: block; color: var(--navy); font-size: .88rem; font-weight: 800; }
+  .fn-field select, .fn-field input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: #43525f; font: inherit; font-weight: 400; }
+  .fn-field select:disabled { opacity: .55; }
+  .fn-result { margin: 20px 0 0; padding: 16px 18px; border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 12px; background: var(--paper); }
+  .fn-result h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .fn-ok { border-left-color: #1f7a4d; }
+  .fn-warnings { margin: 0 0 10px; padding: 10px 14px 10px 30px; border-radius: 8px; background: #fbeae6; color: #8a2f1b; font-size: .9rem; }
+  .fn-lines { margin: 0; padding-left: 20px; color: #43525f; font-size: .92rem; }
+  .fn-lines li { margin: 0 0 6px; }
+  .fn-disclaimer { margin: 20px 0 0; color: var(--muted); font-size: .78rem; }
+  @media (max-width: 600px) {
+    .fn-widget { padding: 20px 16px; }
+    .fn-grid { grid-template-columns: 1fr; }
+  }
+</style>

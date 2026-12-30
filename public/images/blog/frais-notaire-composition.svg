@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-labelledby="t d">
+<title id="t">Composition des frais de notaire : bien ancien et bien neuf à 300 000 euros</title>
+<desc id="d">Schéma comparant, à la même échelle, les frais de notaire d’un bien ancien de 300 000 euros dans un département à 5 pour cent, soit 22 609 euros, et d’un bien neuf acheté à un professionnel, soit 5 798 euros. Les droits d’enregistrement forment l’essentiel des frais dans l’ancien ; la rémunération du notaire, la TVA et la contribution de sécurité immobilière sont identiques dans les deux cas.</desc>
+<rect width="900" height="390" fill="#F1F3F3"/>
+<text x="40" y="44" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#1E2424">Où vont les frais de notaire ?</text>
+<text x="40" y="70" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1E2424">Bien de 300 000 €, hors débours et formalités, à la même échelle.</text>
+<text x="40" y="110" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1E2424">Bien ancien, département à 5 % : 22 609 €</text>
+<rect x="40" y="120" width="670.7" height="56" fill="#0C4023"/>
+<rect x="710.7" y="120" width="98.9" height="56" fill="#2F6B4F"/>
+<rect x="809.6" y="120" width="19.8" height="56" fill="#6FA58A"/>
+<rect x="829.4" y="120" width="10.6" height="56" fill="#A9C9B8"/>
+<text x="40" y="200" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1E2424">Bien neuf acheté à un professionnel : 5 798 €</text>
+<rect x="40" y="210" width="75.9" height="56" fill="#0C4023"/>
+<rect x="115.9" y="210" width="98.9" height="56" fill="#2F6B4F"/>
+<rect x="214.8" y="210" width="19.8" height="56" fill="#6FA58A"/>
+<rect x="234.6" y="210" width="10.6" height="56" fill="#A9C9B8"/>
+<rect x="40" y="292" width="18" height="18" fill="#0C4023"/>
+<text x="66" y="306" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1E2424">Droits d’enregistrement</text>
+<rect x="270" y="292" width="18" height="18" fill="#2F6B4F"/>
+<text x="296" y="306" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1E2424">Émoluments du notaire</text>
+<rect x="500" y="292" width="18" height="18" fill="#6FA58A"/>
+<text x="526" y="306" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1E2424">TVA</text>
+<rect x="600" y="292" width="18" height="18" fill="#A9C9B8"/>
+<text x="626" y="306" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1E2424">Contribution de sécurité</text>
+<text x="40" y="360" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1E2424">Illustration originale 321 Courtiers Immobiliers, libre de droit (CC0). Calculs d’après les taux de Notaires de France.</text>
+</svg>

@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Frais de notaire 2027 : calcul, taux et simulation',
+    seoTitle: 'Frais de notaire 2027 : calcul, taux et simulation',
+    href: '/blog/frais-notaire-2027/',
+    category: 'Financement',
+    description: 'Frais de notaire 2027 : calcul, taux et simulation. Droits de mutation, émoluments, neuf et ancien, hausse des DMTO : ce qui change et ce que vous payez.',
+    date: '2026-12-30',
+  },
+  {
     title: 'Taux d’usure : définition, plafonds en vigueur et effets',
     seoTitle: 'Taux d’usure : définition et plafonds en vigueur',
     href: '/blog/taux-usure/',
