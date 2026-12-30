@@ -146,7 +146,7 @@ Si un simulateur n’a pas de champ pour l’assurance, prenez un taux assurance
 
 ### Comment lire le résultat ?
 
-Le simulateur vous donne trois chiffres. La mensualité maximale est le plafond de 35 % moins vos crédits en cours. Le capital empruntable est ce que cette mensualité finance selon la durée et le taux. Le budget d’achat est ce capital plus votre apport. Il ne tient pas compte des frais de notaire, que vous devrez prévoir en plus.
+Le simulateur vous donne trois chiffres. La mensualité maximale est le plafond de 35 % moins vos crédits en cours. Le capital empruntable est ce que cette mensualité finance selon la durée et le taux. Le budget d’achat est ce capital plus votre apport. Il ne tient pas compte des [frais de notaire 2027](/blog/frais-notaire-2027/), que vous devrez prévoir en plus : le simulateur de ce guide les estime en quelques secondes.
 
 Regardez aussi le reste à vivre affiché : s’il est bas pour la taille de votre foyer, une banque peut hésiter même si les 35 % sont respectés.
 

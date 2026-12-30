@@ -170,7 +170,7 @@ Le vérificateur de cette page donne un ordre de grandeur en quelques secondes. 
 
 ## PTZ, capacité d’emprunt et frais de garantie
 
-Le PTZ s’ajoute à un prêt principal. Pour estimer ce dernier et votre reste à vivre, utilisez notre outil pour [estimer votre financement global](/blog/capacite-emprunt/). Autre point sur le coût : la taxe de publicité foncière est exonérée en cas de recours à un PTZ, ce que nous détaillons dans notre guide des [frais de garantie d’un prêt immobilier](/blog/frais-garantie-pret-immobilier/). Pour replacer le PTZ dans votre projet, lisez notre [guide du prêt immobilier](/blog/pret-immobilier/).
+Le PTZ s’ajoute à un prêt principal. Pour estimer ce dernier et votre reste à vivre, utilisez notre outil pour [estimer votre financement global](/blog/capacite-emprunt/). Autre point sur le coût : la taxe de publicité foncière est exonérée en cas de recours à un PTZ, ce que nous détaillons dans notre guide des [frais de garantie d’un prêt immobilier](/blog/frais-garantie-pret-immobilier/). Les primo-accédants échappent aussi à la hausse du taux départemental des droits de mutation, selon la même définition : voyez nos [frais de notaire 2027](/blog/frais-notaire-2027/). Pour replacer le PTZ dans votre projet, lisez notre [guide du prêt immobilier](/blog/pret-immobilier/).
 
 ## Comment demander un PTZ ?
 

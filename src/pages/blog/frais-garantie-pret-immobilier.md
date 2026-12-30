@@ -66,11 +66,11 @@ Ces fourchettes viennent de Pretto et de Crédit Agricole ; elles varient selon 
 
 Les exemples chiffrés donnent des montants parfois plus bas que les pourcentages. Pour un achat dans le neuf avec 270 000 € empruntés, début 2026, Meilleurtaux chiffre l’hypothèque à 3 458 € : 1 007 € d’émoluments du notaire, 1 930 € de taxe de publicité foncière, 270 € de contribution de sécurité immobilière et 250 € de formalités. C’est environ 1,3 % du capital, sous la fourchette de 1,5 à 2 %. Sur 250 000 €, Pretto indique 3 230 € pour l’hypothèque, 1 390 € pour l’hypothèque légale spéciale et 3 075 € pour la caution, à titre indicatif.
 
-Pour une caution sur 200 000 € sur 20 ans à 3,40 %, Crédit Agricole estime les frais entre 1,2 et 1,5 % du capital, soit 2 400 à 3 000 €. Prévoyez ces sommes en plus du capital emprunté, comme les frais de notaire : notre [simulateur de capacité d’emprunt](/blog/capacite-emprunt/) ne les déduit pas du budget d’achat.
+Pour une caution sur 200 000 € sur 20 ans à 3,40 %, Crédit Agricole estime les frais entre 1,2 et 1,5 % du capital, soit 2 400 à 3 000 €. Prévoyez ces sommes en plus du capital emprunté, comme les [frais de notaire](/blog/frais-notaire-2027/) : notre [simulateur de capacité d’emprunt](/blog/capacite-emprunt/) ne les déduit pas du budget d’achat.
 
 ### Quand paie-t-on les frais de garantie ?
 
-Ils sont réglés au début du prêt, au moment du déblocage des fonds, le plus souvent à la signature de l’acte de vente chez le notaire. Ils peuvent être payés comptant ou intégrés au plan de financement. Pour une caution, Pretto précise qu’ils sont prélevés lors du déblocage et doivent donc être provisionnés avant cette étape.
+Ils sont réglés au début du prêt, au moment du déblocage des fonds, le plus souvent à la signature de l’acte de vente chez le notaire, où s’ajoutent les frais d’acquisition détaillés dans notre guide des [frais de notaire 2027](/blog/frais-notaire-2027/). Ils peuvent être payés comptant ou intégrés au plan de financement. Pour une caution, Pretto précise qu’ils sont prélevés lors du déblocage et doivent donc être provisionnés avant cette étape.
 
 Ils entrent dans le coût total du crédit : toujours selon Pretto, ils sont compris dans le TAEG, ce qui aide à comparer deux offres à taux nominal identique.
 
