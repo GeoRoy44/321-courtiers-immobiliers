@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 424" width="900" height="424" role="img" aria-labelledby="t d">
+<title id="t">Deux offres de prêt, deux TAEG : le taux nominal ne suffit pas</title>
+<desc id="d">Graphique en barres pour un prêt de 250 000 euros sur 25 ans. Offre A : taux nominal 3,80 % et TAEG 4,50 %. Offre B : taux nominal 3,85 % et TAEG 4,12 %. Une ligne verticale indique le plafond du taux d’usure de 5,53 % pour un prêt à taux fixe de 20 ans et plus. L’offre B a le taux nominal le plus haut mais le TAEG le plus bas.</desc>
+<rect width="900" height="424" fill="#F1F3F3"/>
+<text x="40" y="44" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#1E2424">Deux offres, deux TAEG : le taux nominal ne suffit pas</text>
+<text x="40" y="70" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1E2424">Taux nominal et TAEG de deux offres sur 250 000 €, 25 ans, comparés au plafond de l’usure.</text>
+<text x="850" y="108" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#EB5E55">Plafond d’usure : 5,53 % (20 ans et plus)</text>
+<text x="40" y="135" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1E2424">Offre A</text>
+<rect x="190" y="144" width="418" height="28" fill="#6FA58A"/>
+<text x="200" y="163" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1E2424">Taux nominal 3,80 %</text>
+<rect x="190" y="178" width="495" height="28" fill="#0C4023"/>
+<text x="200" y="197" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#F1F3F3">TAEG 4,50 %</text>
+<text x="40" y="244" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1E2424">Offre B</text>
+<rect x="190" y="253" width="423.5" height="28" fill="#6FA58A"/>
+<text x="200" y="272" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1E2424">Taux nominal 3,85 %</text>
+<rect x="190" y="287" width="453.2" height="28" fill="#0C4023"/>
+<text x="200" y="306" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#F1F3F3">TAEG 4,12 %</text>
+<line x1="798.3" y1="118" x2="798.3" y2="326" stroke="#EB5E55" stroke-width="4" stroke-dasharray="10 6"/>
+<line x1="190" y1="334" x2="850" y2="334" stroke="#1E2424" stroke-width="1"/>
+<text x="190" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1E2424">0 %</text>
+<text x="300" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1E2424">1 %</text>
+<text x="410" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1E2424">2 %</text>
+<text x="520" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1E2424">3 %</text>
+<text x="630" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1E2424">4 %</text>
+<text x="740" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1E2424">5 %</text>
+<text x="850" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1E2424">6 %</text>
+<text x="40" y="378" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0C4023">Écart de TAEG entre A et B : 0,38 point, soit 13 450 € de coût total en moins sur 25 ans.</text>
+<text x="40" y="398" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1E2424">Source des chiffres : calculs de ce guide (méthode actuarielle de l’article R314-3 du Code de la consommation) ; plafond : Banque de France, 1er trimestre 2027.</text>
+<text x="40" y="414" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1E2424">Illustration originale 321 Courtiers Immobiliers, libre de droit (CC0). Exemple chiffré : les offres A et B sont fictives.</text>
+</svg>
