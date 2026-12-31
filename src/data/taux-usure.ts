@@ -18,6 +18,14 @@ export const usuryPeriods: UsuryPeriod[] = [
     sourceLabel: 'Service-Public',
     sourceUrl: 'https://www.service-public.gouv.fr/particuliers/actualites/A17054',
   },
+  {
+    label: '1er trimestre 2027',
+    from: '2027-01-01',
+    to: '2027-03-31',
+    ceilings: { fixedUnder10: 4.13, fixed10to20: 4.73, fixed20plus: 5.53, variable: 5.76, relais: 6.64 },
+    sourceLabel: 'Banque de France',
+    sourceUrl: 'https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2027-q1',
+  },
 ];
 
 export function periodFor(today: string): { period: UsuryPeriod; expired: boolean } {

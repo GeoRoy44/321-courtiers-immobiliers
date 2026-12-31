@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'TAEG prêt immobilier : définition, calcul et comparaison',
+    seoTitle: 'TAEG prêt immobilier : définition, calcul et comparaison',
+    href: '/blog/taeg-pret-immobilier/',
+    category: 'Financement',
+    description: 'TAEG prêt immobilier : définition, formule de calcul, frais inclus et différence avec le taux nominal et le taux d’usure. Simulateur et exemple chiffré.',
+    date: '2026-12-31',
+  },
+  {
     title: 'Frais de notaire 2027 : calcul, taux et simulation',
     seoTitle: 'Frais de notaire 2027 : calcul, taux et simulation',
     href: '/blog/frais-notaire-2027/',

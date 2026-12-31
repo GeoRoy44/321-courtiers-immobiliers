@@ -9,6 +9,7 @@ import PtzEligibiliteWidget from '../components/PtzEligibiliteWidget.astro';
 import PretRelaisWidget from '../components/PretRelaisWidget.astro';
 import TauxUsureWidget from '../components/TauxUsureWidget.astro';
 import FraisNotaireWidget from '../components/FraisNotaireWidget.astro';
+import TaegWidget from '../components/TaegWidget.astro';
 interface Props {
   frontmatter: { title: string; description: string; date: string; category?: string; seoTitle?: string; widget?: string };
 }
@@ -19,7 +20,7 @@ const publishedDate = new Date(`${frontmatter.date}T12:00:00Z`).toLocaleDateStri
 const current = articleByHref(Astro.url.pathname);
 const seoTitle = frontmatter.seoTitle ?? current?.seoTitle ?? frontmatter.title;
 const relatedArticles = articles.filter((article) => article.href !== Astro.url.pathname);
-const hasWidget = ['assurance-emprunteur', 'documents-pret', 'capacite-emprunt', 'ptz-eligibilite', 'pret-relais', 'taux-usure', 'frais-notaire'].includes(frontmatter.widget ?? '');
+const hasWidget = ['assurance-emprunteur', 'documents-pret', 'capacite-emprunt', 'ptz-eligibilite', 'pret-relais', 'taux-usure', 'frais-notaire', 'taeg'].includes(frontmatter.widget ?? '');
 const widgetMarker = /<div data-widget-slot[^>]*><[/]div>/;
 let introHtml = '';
 let bodyHtml = '';
@@ -57,6 +58,7 @@ if (hasWidget) {
           {frontmatter.widget === 'pret-relais' && <PretRelaisWidget />}
           {frontmatter.widget === 'taux-usure' && <TauxUsureWidget />}
           {frontmatter.widget === 'frais-notaire' && <FraisNotaireWidget />}
+          {frontmatter.widget === 'taeg' && <TaegWidget />}
           <ContentWithToc><Fragment set:html={bodyHtml} /></ContentWithToc>
         </>
       ) : (

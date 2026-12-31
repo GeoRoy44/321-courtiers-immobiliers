@@ -40,6 +40,8 @@ Le TAEG comprend le taux d’intérêt nominal, celui qui sert à calculer les i
 
 Concrètement, deux offres au même taux nominal n’ont pas le même TAEG si l’assurance ou les frais diffèrent. Pour comparer des offres, regardez le TAEG, pas seulement le taux d’intérêt : nous détaillons les postes de coût dans notre [guide du prêt immobilier](/blog/pret-immobilier/) et dans l’article sur les [frais de garantie](/blog/frais-garantie-pret-immobilier/).
 
+Pour le calcul détaillé, la formule et la comparaison de deux offres, lisez notre guide du [TAEG d’un prêt immobilier](/blog/taeg-pret-immobilier/).
+
 ![Schéma de la composition du TAEG : intérêts, assurance, frais de dossier, garantie et courtage, comparés au plafond du taux d’usure](/images/blog/taux-usure-taeg-plafond.svg)
 
 *Illustration originale 321 Courtiers Immobiliers, libre de droit (CC0). Sources des règles : [Banque de France](https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/credit/taux-usure), [economie.gouv.fr](https://www.economie.gouv.fr/particuliers/gerer-mon-argent/emprunter-et-sassurer/pret-ce-quil-faut-savoir-sur-le-taux-dusure) et [Service-Public](https://www.service-public.gouv.fr/particuliers/actualites/A17054).*
@@ -59,21 +61,21 @@ Les plafonds changent à chaque trimestre et varient selon le type de prêt, la 
 <p class='table-scroll-hint'>Sur petit écran, faites défiler le tableau horizontalement.</p>
 <div class='table-scroll' tabindex='0' role='region' aria-label='Plafonds du taux d’usure pour un prêt immobilier, par durée et type de prêt'>
 
-| Type de prêt immobilier | Taux moyen du 3e trimestre 2026 | Plafond du 1er octobre au 31 décembre 2026 |
+| Type de prêt immobilier | Taux effectif moyen du 4e trimestre 2026 | Plafond à partir du 1er janvier 2027 |
 | --- | --- | --- |
-| Taux fixe, moins de 10 ans | 3,07 % | 4,09 % |
-| Taux fixe, de 10 ans à moins de 20 ans | 3,51 % | 4,68 % |
-| Taux fixe, 20 ans et plus | 4,05 % | 5,40 % |
-| Taux variable | 4,14 % | 5,52 % |
-| Prêt relais | 4,87 % | 6,49 % |
+| Taux fixe, moins de 10 ans | 3,10 % | 4,13 % |
+| Taux fixe, de 10 ans à moins de 20 ans | 3,55 % | 4,73 % |
+| Taux fixe, 20 ans et plus | 4,15 % | 5,53 % |
+| Taux variable | 4,32 % | 5,76 % |
+| Prêt relais | 4,98 % | 6,64 % |
 
 </div>
 
-*Source : avis du 25 septembre 2026, repris par [economie.gouv.fr](https://www.economie.gouv.fr/particuliers/gerer-mon-argent/emprunter-et-sassurer/pret-ce-quil-faut-savoir-sur-le-taux-dusure). Les plafonds en vigueur se vérifient sur la page [Taux de l’usure de la Banque de France](https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/credit/taux-usure).*
+*Source : [Banque de France, taux d’usure du 1er trimestre 2027](https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2027-q1). Les plafonds en vigueur se vérifient sur la page [Taux de l’usure de la Banque de France](https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/credit/taux-usure).*
 
 ### Comment lire ce tableau ?
 
-Le plafond s’applique au TAEG de votre offre, pas au seul taux d’intérêt. Pour un prêt de 20 ans à taux fixe, une offre à 4,2 % de taux nominal peut atteindre un TAEG proche du plafond de 5,40 % si l’assurance et les frais sont élevés. Votre durée de prêt détermine la ligne du tableau qui s’applique.
+Le plafond s’applique au TAEG de votre offre, pas au seul taux d’intérêt. Pour un prêt de 20 ans à taux fixe, le TAEG d’une offre peut approcher le plafond de 5,53 % si l’assurance et les frais sont élevés, même avec un taux nominal inférieur. Votre durée de prêt détermine la ligne du tableau qui s’applique.
 
 Le prêt relais a son propre plafond, plus élevé que celui des prêts à taux fixe. Pour son fonctionnement, ses taux et son coût, lisez notre guide du [prêt relais](/blog/pret-relais/).
 
@@ -93,7 +95,7 @@ La Banque de France fixe le taux d’usure pour chaque catégorie de prêt à pa
 
 ### Exemple chiffré
 
-Cet exemple est fictif. Si le TAEG moyen pratiqué sur un trimestre pour une catégorie de prêt est de 3,60 %, le taux d’usure du trimestre suivant est de 3,60 % + (3,60 % ÷ 3) = 4,80 %. Les plafonds du 4e trimestre 2026 suivent cette règle : un taux moyen de 4,05 % pour les prêts à taux fixe de 20 ans et plus donne un plafond de 5,40 % (voir le tableau ci-dessus).
+Cet exemple est fictif. Si le TAEG moyen pratiqué sur un trimestre pour une catégorie de prêt est de 3,60 %, le taux d’usure du trimestre suivant est de 3,60 % + (3,60 % ÷ 3) = 4,80 %. Les plafonds du 1er trimestre 2027 suivent cette règle : un taux moyen de 4,15 % pour les prêts à taux fixe de 20 ans et plus donne un plafond de 5,53 % (voir le tableau ci-dessus).
 
 ### Une révision par trimestre, pas par mois
 
@@ -123,7 +125,7 @@ Le taux d’usure concerne les prêts aux particuliers, aux associations et aux 
 | Prêt immobilier à taux fixe | Oui | Plafond selon la durée : moins de 10 ans, 10 à moins de 20 ans, 20 ans et plus |
 | Prêt immobilier à taux variable | Oui | Une seule catégorie |
 | Prêt relais | Oui | Plafond propre, voir le [guide du prêt relais](/blog/pret-relais/) |
-| Prêt pour travaux | Oui | Le plafond dépend du montant : jusqu’à 75 000 € avec le crédit de trésorerie, au-delà avec le crédit immobilier |
+| Prêt pour travaux | Oui | Le plafond dépend du montant : jusqu’à 100 000 € avec le crédit de trésorerie, au-delà avec le crédit immobilier |
 | Crédit à la consommation | Oui | Trois tranches de montant : jusqu’à 3 000 €, de 3 000 à 6 000 €, au-delà de 6 000 € |
 | Découvert en compte | Oui | Plafond propre |
 | Prêt entre particuliers | Non | Aucun taux d’usure n’est prévu |
@@ -141,7 +143,7 @@ Pour les entreprises et les particuliers qui agissent pour leurs besoins profess
 
 ### Prêt immobilier ou prêt pour travaux ?
 
-La Banque de France distingue deux familles. Les crédits de trésorerie comprennent les prêts pour travaux d’un montant inférieur ou égal à 75 000 €, avec trois tranches de montant. Les crédits immobiliers comprennent les prêts immobiliers et les prêts pour travaux supérieurs à 75 000 €, avec les catégories par durée et par type de taux. Votre courtier ou votre banque vérifie la catégorie retenue sur chaque offre.
+La Banque de France distingue deux familles. Les crédits de trésorerie comprennent les prêts pour travaux d’un montant inférieur ou égal à 100 000 €, avec trois tranches de montant. Les crédits immobiliers comprennent les prêts immobiliers et les prêts pour travaux supérieurs à 100 000 €, avec les catégories par durée et par type de taux. Votre courtier ou votre banque vérifie la catégorie retenue sur chaque offre.
 
 ## Que se passe-t-il si le TAEG dépasse le taux d’usure ?
 
@@ -233,7 +235,8 @@ Sur la page « Taux de l’usure » de la Banque de France et sur Webstat. Servi
 
 ## Journal des mises à jour
 
-- **28 décembre 2026 :** création de la page avec les plafonds du 4e trimestre 2026. Mise à jour prévue à la publication des plafonds du 1er trimestre 2027.
+- **31 décembre 2026 :** mise à jour avec les plafonds applicables à partir du 1er janvier 2027 (Banque de France) et le seuil de 100 000 € des prêts pour travaux.
+- **28 décembre 2026 :** création de la page avec les plafonds du 4e trimestre 2026.
 
 ## Taux d’usure : ce qu’il faut retenir
 
