@@ -1,0 +1,191 @@
+---
+import { taegDefaults, taegSources } from '../data/taeg';
+const prefixes = ['a', 'b'] as const;
+const fields = [
+  { key: 'amount', label: 'Montant emprunté (€)', step: '1000', min: '1000', max: '10000000' },
+  { key: 'rate', label: 'Taux nominal (%)', step: '0.01', min: '0', max: '20' },
+  { key: 'years', label: 'Durée (années)', step: '1', min: '1', max: '40' },
+  { key: 'insuranceRate', label: 'Assurance (% par an)', step: '0.01', min: '0', max: '5' },
+  { key: 'fileFees', label: 'Frais de dossier (€)', step: '100', min: '0', max: '1000000' },
+  { key: 'guaranteeFees', label: 'Frais de garantie (€)', step: '100', min: '0', max: '1000000' },
+  { key: 'brokerFees', label: 'Frais de courtage (€)', step: '100', min: '0', max: '1000000' },
+  { key: 'otherFees', label: 'Autres frais obligatoires (€)', step: '100', min: '0', max: '1000000' },
+] as const;
+---
+<section class='tg-widget' data-taeg-widget aria-labelledby='tg-title'>
+  <h2 class='tg-title' id='tg-title'>Simulez votre TAEG</h2>
+  <p class='tg-lead'>Saisissez votre offre : le simulateur calcule le TAEG selon la méthode actuarielle, le coût total du crédit et la marge sous le taux d’usure. Les valeurs préremplies reprennent l’exemple de ce guide. Rien n’est enregistré, tout se passe dans votre navigateur.</p>
+
+  <form class='tg-form' data-tg-form autocomplete='off' novalidate>
+    {prefixes.map((prefix) => (
+      <fieldset class='tg-offer' data-tg-offer={prefix} hidden={prefix === 'b'}>
+        <legend>Offre {prefix.toUpperCase()}</legend>
+        <div class='tg-grid'>
+          {fields.map((field) => (
+            <label class='tg-field'>{field.label}
+              <input type='number' name={`${prefix}-${field.key}`} min={field.min} max={field.max} step={field.step} inputmode='decimal' value={taegDefaults[prefix][field.key]} />
+            </label>
+          ))}
+          <label class='tg-field'>Base de l’assurance
+            <select name={`${prefix}-insuranceBase`}>
+              <option value='initial' selected>Capital initial</option>
+              <option value='remaining'>Capital restant dû</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+    ))}
+    <div class='tg-actions'>
+      <label class='tg-compare'>
+        <input type='checkbox' data-tg-compare /> Comparer avec une seconde offre
+      </label>
+      <button class='tg-reset' type='reset'>Rétablir l’exemple</button>
+    </div>
+  </form>
+
+  <div class='tg-result' data-tg-result aria-live='polite'></div>
+
+  <details class='tg-details'>
+    <summary>Comment ce TAEG est calculé</summary>
+    <ul>
+      <li>Le TAEG est le taux annuel équivalent qui égalise le capital net reçu (capital moins frais payés au déblocage) et la valeur actualisée des mensualités, assurance comprise : c’est la méthode actuarielle de l’article R314-3 du Code de la consommation.</li>
+      <li>Le prêt est supposé à taux fixe, à mensualités constantes, avec des frais réglés au déblocage des fonds.</li>
+      <li>L’assurance est calculée sur la base choisie : capital initial (mensualité constante) ou capital restant dû (mensualité décroissante).</li>
+      <li>Le TAEA affiché est l’écart entre le TAEG avec assurance et le TAEG sans assurance.</li>
+      <li>Le plafond de l’usure correspond à la durée saisie, pour un prêt à taux fixe : moins de 10 ans, de 10 à moins de 20 ans, 20 ans et plus.</li>
+      <li>Les frais de notaire d’achat ne sont pas dans le TAEG et ne sont donc pas à saisir.</li>
+    </ul>
+  </details>
+
+  <p class='tg-disclaimer'>Méthode : <a href={taegSources.law}>article R314-3 du Code de la consommation</a>. Définition : <a href={taegSources.servicePublic}>Service-Public</a>, qui propose aussi un <a href={taegSources.simulator}>simulateur d’échéancier et de TAEG</a>. Plafonds d’usure des prêts à taux fixe, source Banque de France. Estimation indicative : le TAEG de l’offre de prêt prévaut, ce n’est ni une offre de crédit ni un conseil personnalisé.</p>
+</section>
+
+<script>
+  import { taegLimits } from '../data/taeg';
+  import { periodFor } from '../data/taux-usure';
+  import { evaluateComparison, evaluateTaeg } from '../lib/taeg';
+  import type { InsuranceBase, TaegLine, TaegOffer, TaegOutcome } from '../lib/taeg';
+
+  function init(root: HTMLElement): void {
+    const form = root.querySelector<HTMLFormElement>('[data-tg-form]');
+    const result = root.querySelector<HTMLElement>('[data-tg-result]');
+    const compare = root.querySelector<HTMLInputElement>('[data-tg-compare]');
+    const second = root.querySelector<HTMLElement>('[data-tg-offer="b"]');
+    if (!form || !result || !compare || !second) return;
+
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+    const { period, expired } = periodFor(today);
+    const ceilings = {
+      fixedUnder10: period.ceilings.fixedUnder10,
+      fixed10to20: period.ceilings.fixed10to20,
+      fixed20plus: period.ceilings.fixed20plus,
+    };
+    const field = (name: string): HTMLInputElement | HTMLSelectElement => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+    const numeric = (name: string): number => {
+      const raw = field(name).value.trim().replace(',', '.');
+      return raw === '' ? Number.NaN : Number(raw);
+    };
+    const readOffer = (prefix: string): TaegOffer => ({
+      amount: numeric(`${prefix}-amount`),
+      rate: numeric(`${prefix}-rate`),
+      years: numeric(`${prefix}-years`),
+      insuranceRate: numeric(`${prefix}-insuranceRate`),
+      insuranceBase: field(`${prefix}-insuranceBase`).value as InsuranceBase,
+      fileFees: numeric(`${prefix}-fileFees`),
+      guaranteeFees: numeric(`${prefix}-guaranteeFees`),
+      brokerFees: numeric(`${prefix}-brokerFees`),
+      otherFees: numeric(`${prefix}-otherFees`),
+    });
+
+    const appendLines = (container: HTMLElement, lines: TaegLine[]): void => {
+      if (lines.length === 0) return;
+      const list = document.createElement('ul');
+      list.className = 'tg-lines';
+      lines.forEach((line) => {
+        const item = document.createElement('li');
+        const label = document.createElement('strong');
+        label.textContent = `${line.label} : `;
+        item.appendChild(label);
+        item.appendChild(document.createTextNode(line.value));
+        list.appendChild(item);
+      });
+      container.appendChild(list);
+    };
+
+    const appendOutcome = (container: HTMLElement, title: string, outcome: TaegOutcome): void => {
+      const heading = document.createElement('h3');
+      heading.textContent = title ? `${title} : ${outcome.headline}` : outcome.headline;
+      container.appendChild(heading);
+      if (outcome.warnings.length > 0) {
+        const warnings = document.createElement('ul');
+        warnings.className = 'tg-warnings';
+        outcome.warnings.forEach((text) => {
+          const item = document.createElement('li');
+          item.textContent = text;
+          warnings.appendChild(item);
+        });
+        container.appendChild(warnings);
+      }
+      appendLines(container, outcome.lines);
+    };
+
+    const render = (): void => {
+      second.hidden = !compare.checked;
+      const first = evaluateTaeg(readOffer('a'), taegLimits, ceilings, expired);
+      result.textContent = '';
+      result.className = `tg-result tg-${first.status}`;
+
+      if (compare.checked) {
+        const comparison = evaluateComparison(readOffer('a'), readOffer('b'), taegLimits, ceilings);
+        const heading = document.createElement('h3');
+        heading.textContent = comparison.headline;
+        result.appendChild(heading);
+        appendLines(result, comparison.lines);
+        appendOutcome(result, 'Offre A', first);
+        appendOutcome(result, 'Offre B', evaluateTaeg(readOffer('b'), taegLimits, ceilings, expired));
+        return;
+      }
+      appendOutcome(result, '', first);
+    };
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('reset', () => window.setTimeout(render, 0));
+    form.addEventListener('submit', (event: Event) => event.preventDefault());
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-taeg-widget]').forEach(init);
+</script>
+
+<style is:global>
+  .tg-widget { margin: 0 0 40px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--mist); }
+  .tg-title { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+  .tg-lead { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+  .tg-offer { margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+  .tg-offer[hidden] { display: none; }
+  .tg-offer legend { margin: 0 0 10px; padding: 0; color: var(--navy); font-weight: 800; }
+  .tg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tg-field { display: block; color: var(--navy); font-size: .88rem; font-weight: 800; }
+  .tg-field select, .tg-field input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: #43525f; font: inherit; font-weight: 400; }
+  .tg-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin: 4px 0 0; }
+  .tg-compare { color: var(--navy); font-size: .92rem; font-weight: 800; }
+  .tg-reset { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--navy); font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; }
+  .tg-reset:focus-visible, .tg-field input:focus-visible, .tg-field select:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .tg-result { margin: 20px 0 0; padding: 16px 18px; border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 12px; background: var(--paper); }
+  .tg-result h3 { margin: 12px 0 8px; font-size: 1.05rem; }
+  .tg-result h3:first-child { margin-top: 0; }
+  .tg-ok { border-left-color: #1f7a4d; }
+  .tg-warnings { margin: 0 0 10px; padding: 10px 14px 10px 30px; border-radius: 8px; background: #fbeae6; color: #8a2f1b; font-size: .9rem; }
+  .tg-lines { margin: 0; padding-left: 20px; color: #43525f; font-size: .92rem; }
+  .tg-lines li { margin: 0 0 6px; }
+  .tg-details { margin: 16px 0 0; color: #43525f; font-size: .9rem; }
+  .tg-details summary { color: var(--navy); font-weight: 800; cursor: pointer; }
+  .tg-details ul { margin: 8px 0 0; padding-left: 20px; }
+  .tg-details li { margin: 0 0 6px; }
+  .tg-disclaimer { margin: 20px 0 0; color: var(--muted); font-size: .78rem; }
+  @media (max-width: 600px) {
+    .tg-widget { padding: 20px 16px; }
+    .tg-grid { grid-template-columns: 1fr; }
+  }
+</style>
