@@ -72,7 +72,7 @@ Pour une caution sur 200 000 € sur 20 ans à 3,40 %, Crédit Agricole estime l
 
 Ils sont réglés au début du prêt, au moment du déblocage des fonds, le plus souvent à la signature de l’acte de vente chez le notaire, où s’ajoutent les frais d’acquisition détaillés dans notre guide des [frais de notaire 2027](/blog/frais-notaire-2027/). Ils peuvent être payés comptant ou intégrés au plan de financement. Pour une caution, Pretto précise qu’ils sont prélevés lors du déblocage et doivent donc être provisionnés avant cette étape.
 
-Ils entrent dans le coût total du crédit : toujours selon Pretto, ils sont compris dans le TAEG, ce qui aide à comparer deux offres à taux nominal identique.
+Ils entrent dans le coût total du crédit : toujours selon Pretto, ils sont compris dans le [TAEG](/blog/taeg-pret-immobilier/), ce qui aide à comparer deux offres à taux nominal identique.
 
 ## Caution ou hypothèque : comment comparer ?
 
