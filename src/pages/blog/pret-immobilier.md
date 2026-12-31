@@ -27,6 +27,8 @@ Le taux nominal ne décrit pas tous les coûts du financement. Le taux annuel ef
 
 Comparez des propositions portant sur le même montant et examinez également leur durée, leur mensualité et leur coût en euros. Le TAEG est un indicateur de comparaison, mais ne remplace pas la lecture des conditions du contrat .
 
+Pour le calcul détaillé, la formule et la comparaison de deux offres, lisez notre guide du [TAEG d’un prêt immobilier](/blog/taeg-pret-immobilier/), puis repérez le plafond qui s’applique à votre durée dans notre page sur le [taux d’usure](/blog/taux-usure/).
+
 Pour chaque proposition, demandez une explication des conditions de remboursement anticipé, des possibilités de modulation et des frais éventuels. Si vous achetez sur plan, faites aussi chiffrer la période de déblocage progressif, plutôt que de regarder uniquement la mensualité après livraison.
 
 ## Comment comparer l’assurance emprunteur ?

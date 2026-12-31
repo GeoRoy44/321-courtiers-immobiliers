@@ -94,7 +94,7 @@ Il n’existe pas de « bon mois ». En revanche, plus il vous reste d’années
 
 *Photo : Oliver Thomas Klein, CC0 1.0. Source : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_%28Unsplash%29.jpg).*
 
-Un exemple d’école, avec des chiffres inventés et simplifiés : sur 200 000 € et 15 ans, une assurance à 0,30 % par an du capital initial coûte 600 € par an, soit 9 000 €. À 0,15 %, elle coûte 300 € par an, soit 4 500 €. L’écart de 4 500 € n’est qu’une illustration : les vrais montants dépendent de votre profil, du contrat et du mode de calcul. Le coût de l’assurance obligatoire entre aussi dans le TAEG, l’indicateur à surveiller pour comparer deux offres de prêt : notre [guide du prêt immobilier](/blog/pret-immobilier/) explique comment le lire. Vous pouvez aussi tester le comparateur en haut de page.
+Un exemple d’école, avec des chiffres inventés et simplifiés : sur 200 000 € et 15 ans, une assurance à 0,30 % par an du capital initial coûte 600 € par an, soit 9 000 €. À 0,15 %, elle coûte 300 € par an, soit 4 500 €. L’écart de 4 500 € n’est qu’une illustration : les vrais montants dépendent de votre profil, du contrat et du mode de calcul. Le coût de l’assurance obligatoire entre aussi dans le TAEG, l’indicateur à surveiller pour comparer deux offres de prêt : notre guide du [TAEG d’un prêt immobilier](/blog/taeg-pret-immobilier/) explique comment le calculer, et le TAEA isole la part de l’assurance. Vous pouvez aussi tester le comparateur en haut de page.
 
 ## Que faire en cas de refus de la banque ?
 
@@ -214,6 +214,6 @@ Changer d’assurance emprunteur est un droit, pas une faveur : à tout moment, 
 
 *Photo : Mikael Häggström, CC0 1.0. Source : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Photo_of_a_key.jpg).*
 
-Pour aller plus loin, relisez notre guide sur le [prix d’un courtier immobilier](/blog/prix-courtier-immobilier/) et celui sur la [renégociation d’un prêt](/blog/renegocier-pret-immobilier/). Pour trouver un professionnel près de chez vous, consultez les listes locales de [Nantes](/courtier-pret-immobilier-nantes/), [Rennes](/courtier-pret-immobilier-rennes/) et [Reims](/courtier-pret-immobilier-reims/), non exhaustives et sans classement. Notre [méthode](/a-propos/) en précise les limites, et l’[annuaire](/annuaire-courtiers-pret-immobilier/) donne un premier point de départ.
+Pour aller plus loin, relisez notre guide sur le [prix d’un courtier immobilier](/blog/prix-courtier-immobilier/) et celui sur la [rénégociation d’un prêt](/blog/renegocier-pret-immobilier/). Pour trouver un professionnel près de chez vous, consultez les listes locales de [Nantes](/courtier-pret-immobilier-nantes/), [Rennes](/courtier-pret-immobilier-rennes/) et [Reims](/courtier-pret-immobilier-reims/), non exhaustives et sans classement. Notre [méthode](/a-propos/) en précise les limites, et l’[annuaire](/annuaire-courtiers-pret-immobilier/) donne un premier point de départ.
 
 Illustrations : créations originales de 321 Courtiers Immobiliers, mises à disposition sans restriction ([licence CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr)). Photos : Wikimedia Commons, voir les légendes pour les auteurs et les licences.
