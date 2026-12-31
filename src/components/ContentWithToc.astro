@@ -1,11 +1,13 @@
 ---
 import { buildArticleToc } from '../utils/article-toc';
+import { accordionizeFaq } from '../utils/faq-accordion';
 
 interface Props {
   label?: string;
 }
 const { label = 'Sommaire de l’article' } = Astro.props;
 const article = buildArticleToc(await Astro.slots.render('default'));
+const bodyHtml = accordionizeFaq(article.html);
 ---
 {article.sections.length > 0 && (
   <nav class="article-toc" aria-label={label}>
@@ -24,4 +26,4 @@ const article = buildArticleToc(await Astro.slots.render('default'));
     </details>
   </nav>
 )}
-<div class="article-body" set:html={article.html} />
+<div class="article-body" set:html={bodyHtml} />

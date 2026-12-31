@@ -73,6 +73,17 @@ if (hasWidget) {
   </section>
 </BaseLayout>
 
+<script>
+  const openFaqTarget = (): void => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const item = document.getElementById(id)?.closest('details.faq-item');
+    if (item instanceof HTMLDetailsElement) item.open = true;
+  };
+  window.addEventListener('hashchange', openFaqTarget);
+  openFaqTarget();
+</script>
+
 <style is:global>
   .article-hero h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.15; letter-spacing: -.03em; }
   .article-summary { margin: 0 0 28px; padding: 22px 24px; border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 12px; background: var(--blue-soft); }
@@ -81,6 +92,10 @@ if (hasWidget) {
   .article-summary li { color: #244158; }
   .prose img { display: block; max-width: 100%; height: auto; margin: 28px auto 8px; border-radius: 12px; }
   .prose p > em:only-child { display: block; margin: 0 0 24px; color: var(--muted); font-size: .85rem; }
+  .faq-item { margin: 0 0 10px; }
+  .faq-item summary h3, .prose .faq-item summary h3 { display: inline; margin: 0; font-family: inherit; font-size: 1.02rem; line-height: 1.5; color: var(--navy); }
+  .faq-item .faq-answer { margin-top: 12px; }
+  .faq-item .faq-answer > :last-child { margin-bottom: 0; }
   .container.article-layout { width: min(820px, calc(100% - 40px)); }
   @media (max-width: 600px) {
     .container.article-layout { width: min(100% - 28px, 820px); }
