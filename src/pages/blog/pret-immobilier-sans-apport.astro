@@ -1,0 +1,295 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+const frontmatter = {
+  title: 'Prêt immobilier sans apport : conditions, frais et simulation',
+  seoTitle: 'Prêt immobilier sans apport : conditions et simulation',
+  description: 'Prêt immobilier sans apport : conditions, financement à 100 % ou 110 %, frais, garanties et simulation du budget. Préparez votre dossier sans promesse d’accord.',
+  date: '2027-01-02',
+  category: 'Financement',
+};
+const fields = [
+  ['price', 'Prix du logement (€)', 200000, 'Honoraires d’agence inclus uniquement s’ils sont déjà compris dans le prix.'],
+  ['acquisition', 'Frais d’acquisition (€)', 15000, 'Estimation des frais de notaire à confirmer.'],
+  ['guarantee', 'Garantie du prêt (€)', 2000, 'Coût de la caution ou de l’hypothèque proposée.'],
+  ['bank', 'Frais de dossier bancaire (€)', 1000, 'Montant demandé par la banque.'],
+  ['broker', 'Honoraires de courtage (€)', 0, 'Uniquement les honoraires éventuellement dus.'],
+  ['agency', 'Honoraires d’agence non inclus (€)', 0, 'Laissez 0 s’ils sont déjà inclus dans le prix.'],
+  ['works', 'Travaux à financer (€)', 0, 'Selon devis, sous réserve d’acceptation du prêteur.'],
+  ['funds', 'Fonds personnels mobilisés (€)', 0, 'Argent personnel affecté au projet, hors épargne conservée.'],
+  ['otherLoans', 'Prêts complémentaires envisagés (€)', 0, 'PTZ ou autre prêt : ce montant reste une dette.'],
+  ['extraFunds', 'Apport supplémentaire à comparer (€)', 20000, 'Ajouté aux fonds personnels du scénario principal.'],
+] as const;
+---
+<ArticleLayout frontmatter={frontmatter}>
+  <p>Obtenir un <strong>prêt immobilier sans apport</strong> est possible, mais l’accord dépend de votre dossier et des critères de la banque. Certains établissements peuvent financer uniquement le prix du logement ; d’autres acceptent, selon la situation, d’intégrer les frais liés à l’achat. On parle alors couramment de financement à 110 %, même si le pourcentage réel varie avec les dépenses de l’opération.</p>
+  <p>Pour acheter sans apport, distinguez deux questions : quelle somme devez-vous emprunter pour couvrir votre projet et quelle mensualité pouvez-vous rembourser durablement ? Le prix du bien ne suffit pas à établir le budget. Ce guide vous aide à chiffrer le financement, comprendre les garanties et préparer votre demande. Consultez aussi notre guide pour <a href='/blog/capacite-emprunt/'>estimer votre capacité d’emprunt</a>.</p>
+  <aside class='article-summary' aria-label='L’essentiel en cinq points'>
+    <p class='article-summary-title'>En bref : emprunter sans apport</p>
+    <ul>
+      <li>Aucun minimum légal d’apport ne garantit ni n’interdit, à lui seul, un financement : la banque conserve ses critères d’acceptation.</li>
+      <li>Un prêt couvrant 100 % du prix du bien ne finance pas nécessairement les frais annexes.</li>
+      <li>Le « prêt à 110 % » est une expression courante, pas une offre standard ni un pourcentage garanti.</li>
+      <li>Sans apport ne signifie pas forcément sans épargne : la banque examine votre situation globale.</li>
+      <li>Un prêt aidé reste une somme à rembourser ; il doit être distingué des fonds personnels.</li>
+    </ul>
+  </aside>
+  <p class='notice'>Repères vérifiés lors de la préparation du guide le 2 janvier 2027. Les exemples sont fictifs. L’acceptation des frais financés, des garanties et des prêts complémentaires doit être confirmée par le prêteur.</p>
+
+  <h2>Peut-on obtenir un prêt immobilier sans apport ?</h2>
+  <p>Oui, une banque peut étudier un crédit immobilier sans apport personnel. Cette possibilité ne crée pas un droit au financement : le prêteur évalue votre solvabilité et décide si le dossier correspond à ses conditions. Le <a href='https://e-immobilier.credit-agricole.fr/guide-immobilier/pret-immobilier/sans-apport'>Crédit Agricole présente cette possibilité</a> en rappelant que chaque banque dispose de ses propres critères.</p>
+  <h3>L’apport personnel est-il obligatoire ?</h3>
+  <p>Aucun montant minimum d’apport personnel n’est imposé par la loi pour obtenir un crédit immobilier. La banque peut néanmoins demander une participation pour accepter le dossier. L’absence de minimum légal ne l’oblige pas à financer toute l’opération, comme le distingue <a href='https://www.meilleurtaux.com/credit-immobilier/le-guide-de-l-emprunteur/apport-personnel.html'>ce guide de l’apport personnel</a>.</p>
+  <p>L’apport correspond aux fonds propres affectés à l’achat, sans emprunter. Il peut financer les frais ou une partie du prix. Établissez un budget détaillé plutôt que de considérer un pourcentage comme universel.</p>
+  <h3>Sans apport signifie-t-il sans épargne ?</h3>
+  <p>Non. Ne pas mobiliser d’apport et ne disposer d’aucune épargne sont deux situations différentes. Vous pouvez souhaiter conserver une réserve. La banque examine cependant vos ressources, vos charges et vos fonds disponibles : conserver de l’épargne ne garantit pas l’accord. Le ministère de l’Économie explique les <a href='https://www.economie.gouv.fr/particuliers/gerer-mon-argent/emprunter-et-sassurer/credit-immobilier-quelles-informations-la-banque-doit-elle-vous-fournir'>informations relatives à l’évaluation de solvabilité</a>.</p>
+  <h3>Pourquoi une banque peut-elle refuser ?</h3>
+  <p>Le montant demandé peut être incompatible avec vos revenus et vos charges, ou ne pas répondre aux critères du prêteur. La banque doit examiner votre capacité à respecter vos engagements. Présentez donc le projet complet, frais compris, et des informations exactes. La <a href='https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/credit-immobilier-lisez-attentivement-les-documents-remis'>DGCCRF précise les obligations d’évaluation de la solvabilité</a>.</p>
+
+  <h2>Prêt à 100 % ou à 110 % : quelle différence ?</h2>
+  <p>Dans ce guide, le pourcentage se rapporte au prix du logement, pas au coût total de l’opération. Un financement de 100 % couvre ce prix ; les frais non inclus restent à financer séparément. Le prêt à 110 % désigne couramment un financement couvrant aussi les frais acceptés par la banque. Le pourcentage réel dépend du projet, comme l’explique <a href='https://www.lacentraledefinancement.fr/pret-credit-immobilier/obtenir-un-pret-votre-situation-personnelle/pret-immobilier-sans-apport-pret-a-110-pourcent/'>La Centrale de Financement</a>.</p>
+  <p>Exemple fictif : un logement à 200 000 € et 18 000 € de frais nécessitent 218 000 € sans fonds personnels. Le prêt représente 109 % du prix du bien, tout en couvrant le budget retenu.</p>
+  <p class='table-scroll-hint'>Sur petit écran, faites défiler le tableau horizontalement.</p>
+  <div class='table-scroll' tabindex='0' role='region' aria-label='Comparer trois plans de financement fictifs'>
+    <table><thead><tr><th scope='col'>Situation</th><th scope='col'>Budget total</th><th scope='col'>Fonds personnels</th><th scope='col'>Prêts nécessaires</th></tr></thead><tbody>
+      <tr><th scope='row'>Prix du bien financé seul</th><td>218 000 €</td><td>18 000 €</td><td>200 000 €</td></tr>
+      <tr><th scope='row'>Prix et frais financés</th><td>218 000 €</td><td>0 €</td><td>218 000 €</td></tr>
+      <tr><th scope='row'>Achat avec apport</th><td>218 000 €</td><td>30 000 €</td><td>188 000 €</td></tr>
+    </tbody></table>
+  </div>
+  <p>Les honoraires d’agence sont supposés inclus dans le prix ; aucun travail supplémentaire n’est prévu. Ces montants ne sont ni un barème de frais ni une offre de crédit.</p>
+  <figure class='sa-figure'>
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 470' width='960' height='470' role='img' aria-labelledby='sa-visual-title sa-visual-desc'>
+      <title id='sa-visual-title'>Sans apport : du prix du logement au montant à emprunter</title>
+      <desc id='sa-visual-desc'>Exemple fictif : prix du logement 200 000 euros, frais 18 000 euros, fonds personnels zéro euro, besoin de prêts 218 000 euros, soit 109 pour cent du prix du logement.</desc>
+      <metadata>Illustration originale générée pour 321 Courtiers Immobiliers, 2027-01-02. Mise à disposition sous CC0 1.0 dans la mesure des droits applicables. Aucune image tierce. Source des nombres : exemple fictif de cet article.</metadata>
+      <rect width='960' height='470' rx='24' fill='#F1F3F3'/>
+      <text x='48' y='60' font-family='sans-serif' font-size='28' font-weight='700' fill='#1E2424'>Acheter sans apport : le budget complet</text>
+      <path d='M74 177 L145 119 L216 177 V270 H74 Z' fill='#0C4023'/>
+      <rect x='128' y='211' width='35' height='59' fill='#F1F3F3'/>
+      <text x='270' y='166' font-family='sans-serif' font-size='24' fill='#1E2424'>Prix du logement</text>
+      <text x='860' y='166' text-anchor='end' font-family='sans-serif' font-size='28' font-weight='700' fill='#0C4023'>200 000 €</text>
+      <text x='270' y='217' font-family='sans-serif' font-size='24' fill='#1E2424'>+ Frais du projet</text>
+      <text x='860' y='217' text-anchor='end' font-family='sans-serif' font-size='28' fill='#1E2424'>18 000 €</text>
+      <text x='270' y='268' font-family='sans-serif' font-size='24' fill='#1E2424'>− Fonds personnels</text>
+      <text x='860' y='268' text-anchor='end' font-family='sans-serif' font-size='28' fill='#1E2424'>0 €</text>
+      <rect x='48' y='310' width='864' height='94' rx='16' fill='#0C4023'/>
+      <text x='72' y='351' font-family='sans-serif' font-size='23' fill='#FFFFFF'>Besoin total de prêts</text>
+      <text x='72' y='382' font-family='sans-serif' font-size='19' fill='#FFFFFF'>109 % du prix du logement — pas un accord bancaire</text>
+      <text x='880' y='366' text-anchor='end' font-family='sans-serif' font-size='34' font-weight='700' fill='#FFFFFF'>218 000 €</text>
+      <text x='48' y='443' font-family='sans-serif' font-size='17' fill='#1E2424'>Exemple fictif · Illustration originale · CC0 1.0</text>
+    </svg>
+    <figcaption>Illustration originale générée pour 321 Courtiers Immobiliers, sans image tierce, proposée sous <a href='https://creativecommons.org/publicdomain/zero/1.0/deed.fr'>CC0 1.0</a> dans la mesure des droits applicables. Source des chiffres : exemple fictif de ce guide, 200 000 € + 18 000 € − 0 € = 218 000 €.</figcaption>
+  </figure>
+
+  <h2>Quels frais faut-il financer en plus du logement ?</h2>
+  <h3>Les frais d’acquisition</h3>
+  <p>Souvent appelés frais de notaire, ils comprennent notamment des droits et taxes, les émoluments du notaire et des débours. Consultez notre guide des <a href='/blog/frais-notaire-2027/'>frais de notaire en 2027</a>, puis demandez un chiffrage au notaire. Le ministère de l’Économie rappelle le paiement du prix et des frais lors des <a href='https://www.economie.gouv.fr/particuliers/gerer-mon-argent/investir-dans-limmobilier/achat-immobilier-quelles-sont-les-cinq-etapes-cles'>étapes de l’achat immobilier</a>.</p>
+  <h3>La garantie, les frais bancaires et le courtage</h3>
+  <p>Préparez des lignes distinctes pour la garantie, les frais de dossier et les honoraires de courtage éventuels. Demandez leur montant et leur date de paiement. Les frais bancaires peuvent être négociés, sans réduction garantie. Notre guide du <a href='/blog/prix-courtier-immobilier/'>prix d’un courtier immobilier</a> aide à identifier les honoraires.</p>
+  <h3>Les honoraires d’agence</h3>
+  <p>Ne les ajoutez pas s’ils sont déjà compris dans le prix saisi. Vérifiez le montant et la personne qui les supporte dans l’annonce et les documents de vente. La DGCCRF détaille les <a href='https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques-et-les-faq/lagent-immobilier-les-regles-qui-encadrent-la-profession'>obligations d’information des agents immobiliers</a>.</p>
+  <h3>Les travaux et le budget après l’achat</h3>
+  <p>Appuyez-vous sur des devis et faites confirmer les travaux finançables. Distinguez le montant de l’acquisition des dépenses de déménagement, de mobilier et de la réserve d’épargne conservée. Anticipez aussi l’entretien, la taxe foncière et les charges de copropriété éventuelles.</p>
+  <p class='notice'>À retenir : pour chaque poste, identifiez le coût, la date de règlement et l’inclusion ou non dans le crédit. Un prêt dit « à 110 % » ne prouve pas que toutes les dépenses sont couvertes.</p>
+
+  <h2>Quelles garanties pour un prêt immobilier sans apport ?</h2>
+  <p>La banque peut demander une garantie pour se protéger du non-remboursement. Les solutions comprennent notamment la caution bancaire, l’hypothèque conventionnelle et l’hypothèque légale spéciale du prêteur de deniers, selon <a href='https://www.service-public.gouv.fr/particuliers/vosdroits/F16123'>Service-Public</a>. Une garantie ne remplace pas l’examen de solvabilité.</p>
+  <h3>Le cautionnement bancaire</h3>
+  <p>Un organisme financier s’engage à payer la banque si vous ne remboursez plus. Son intervention n’efface pas votre dette : il peut ensuite vous réclamer les sommes versées. Une solution amiable peut être recherchée, mais une procédure allant jusqu’à la vente du bien reste possible. Consultez la fiche sur le <a href='https://www.service-public.gouv.fr/particuliers/vosdroits/F34997'>cautionnement bancaire</a>.</p>
+  <h3>L’hypothèque</h3>
+  <p>L’hypothèque conventionnelle porte sur un bien. En cas de défaut, la banque peut engager une saisie et une vente selon la procédure applicable. Sa constitution implique un notaire. Une mainlevée anticipée peut générer des frais : faites chiffrer cette éventualité en cas de revente. Voir la fiche sur <a href='https://www.service-public.gouv.fr/particuliers/vosdroits/F789'>l’hypothèque conventionnelle</a> et notre guide des <a href='/blog/frais-garantie-pret-immobilier/'>frais de garantie du prêt</a>.</p>
+  <h3>Garantie bancaire et assurance emprunteur : deux rôles distincts</h3>
+  <p>L’assurance peut prendre en charge le capital ou des échéances lorsqu’un événement couvert survient, selon le contrat : décès, invalidité ou incapacité notamment. La banque peut l’exiger et fixer des garanties minimales. Elle ne doit pas être confondue avec la caution ou l’hypothèque. <a href='https://www.service-public.gouv.fr/particuliers/vosdroits/F1671'>Service-Public explique l’assurance emprunteur</a>.</p>
+  <p>Comparez les garanties, exclusions et coûts. Notre guide pour <a href='/blog/changer-assurance-emprunteur/'>changer d’assurance emprunteur</a> présente les démarches et conditions. Faites confirmer le financement des frais de garantie et les sommes à régler séparément.</p>
+
+  <h2>Simulation : quel montant emprunter sans apport ?</h2>
+  <p>Besoin total de prêts = prix du logement + frais et travaux retenus − fonds personnels mobilisés. Si plusieurs crédits sont envisagés, ce besoin est réparti entre le prêt principal et les prêts complémentaires. Le widget ne calcule pas de mensualité et ne prédit pas un accord bancaire.</p>
+  <sans-apport-widget class='sa-widget'>
+    <h3>Calculez votre besoin de financement</h3>
+    <p>Exemple fictif prérempli : 200 000 € de prix et 18 000 € de frais. Aucun montant ne constitue un tarif. Les saisies ne sont ni envoyées ni stockées par ce composant.</p>
+    <form autocomplete='off'>
+      <fieldset><legend>Votre projet et la comparaison</legend><div class='sa-grid'>
+        {fields.map(([name, label, value, hint]) => <label class='sa-field'><span>{label}</span><input type='number' name={name} value={value} min={name === 'price' ? 1 : 0} max='100000000' step='0.01' inputmode='decimal' required /><small>{hint}</small></label>)}
+      </div></fieldset>
+      <div class='sa-actions'><button type='submit'>Calculer mon budget</button><button type='reset'>Rétablir l’exemple</button></div>
+    </form>
+    <p data-error class='sa-error' role='alert' hidden></p>
+    <div data-results hidden>
+      <p data-live role='status' aria-atomic='true'></p>
+      <div class='sa-cards'>
+        <div><h4>Coût total du projet</h4><p data-value='total'>—</p></div>
+        <div><h4>Besoin total de prêts</h4><p data-value='debt'>—</p></div>
+        <div><h4>Dont prêt principal</h4><p data-value='main'>—</p></div>
+      </div>
+      <dl class='sa-breakdown'><div><dt>Frais et travaux ajoutés au prix</dt><dd data-value='extras'>—</dd></div><div><dt>Total des prêts / prix saisi</dt><dd data-value='ratio'>—</dd></div></dl>
+      <h4>Avec l’apport supplémentaire choisi</h4><p data-value='comparison'></p>
+      <p>Le ratio utilise le prix saisi, avec les honoraires d’agence uniquement s’ils y sont déjà inclus. Les frais ajoutés séparément ne sont pas dans le dénominateur.</p>
+    </div>
+    <details><summary>Hypothèses et limites du calcul</summary><ul>
+      <li>Les prêts complémentaires sont déduits du besoin de prêt principal, jamais comptés comme apport personnel.</li>
+      <li>Leur éligibilité et leur affectation aux différents postes ne sont pas vérifiées.</li>
+      <li>Intérêts, assurance pendant le remboursement, mobilier, déménagement, réserve d’épargne et charges futures exclus.</li>
+      <li>Pas de mensualité, de TAEG, de coût total du crédit ni de calendrier de déblocage simulé.</li>
+      <li>Les frais inclus dans le financement doivent être acceptés par la banque.</li>
+    </ul></details>
+    <p class='sa-small'>Estimation indicative, sans offre ni garantie d’accord. Une diminution du capital demandé n’est pas une économie d’intérêts.</p>
+    <noscript><p>Activez JavaScript pour calculer : additionnez le prix, les frais et les travaux, puis déduisez les fonds personnels pour obtenir le besoin total de prêts.</p></noscript>
+  </sans-apport-widget>
+  <p>Pour estimer une mensualité, il faut aussi connaître le taux, la durée, le mode de remboursement et l’assurance. Un montage avec plusieurs prêts peut avoir des échéances variables dans le temps. Utilisez le <a href='https://www.service-public.gouv.fr/particuliers/vosdroits/R54590'>calculateur de capacité d’emprunt</a> ou notre guide de <a href='/blog/capacite-emprunt/'>capacité d’emprunt</a>. Une simulation n’est pas une offre.</p>
+
+  <h2>Quels éléments la banque examine-t-elle ?</h2>
+  <h3>Les revenus et la situation professionnelle</h3>
+  <p>Présentez les revenus et leur régularité avec les justificatifs. Un CDI ne garantit pas l’acceptation : le montant demandé et vos charges comptent aussi. Le prêteur évalue votre situation globale, notamment les revenus, dépenses, épargne et actifs, comme le rappelle la DGCCRF.</p>
+  <h3>Les crédits et le taux d’effort</h3>
+  <p>Le cadre du HCSF prévoit un taux d’effort maximal de 35 %, intégrant l’assurance des emprunts, et une durée généralement limitée à 25 ans. Des dispositions particulières et une marge de flexibilité encadrée existent, sans droit individuel à dérogation. Consultez les <a href='https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers'>règles d’octroi du HCSF</a>. Respecter ces limites ne garantit pas l’accord.</p>
+  <h3>Le budget restant après les remboursements</h3>
+  <p>Évaluez les dépenses du foyer et du futur logement. Le reste à vivre complète l’examen des charges de crédit. Un montant trouvé sur Internet ne constitue pas un seuil universel valable pour toutes les familles et toutes les banques.</p>
+
+  <h2>Quelle banque peut étudier un prêt sans apport ?</h2>
+  <p>Il n’existe pas de liste garantissant l’accord pour tous les emprunteurs. Une page publique présentant un financement sans apport n’engage pas l’établissement pour votre dossier.</p>
+  <p>Pour consulter plusieurs banques, présentez le même prix, les mêmes frais, les mêmes fonds personnels et les mêmes prêts complémentaires. Comparez ensuite le montant couvert, la durée, les mensualités, le <a href='/blog/taeg-pret-immobilier/'>TAEG du prêt immobilier</a>, l’assurance et les conditions contractuelles.</p>
+  <p>Un courtier peut accompagner l’étude du plan de financement, sans décider à la place du prêteur. Consultez notre comparaison <a href='/blog/courtier-ou-banque-pret-immobilier/'>courtier ou banque</a> et <a href='/annuaire-courtiers-pret-immobilier/'>l’annuaire des courtiers</a>, non exhaustif et sans classement de performance.</p>
+
+  <h2>Les prêts aidés peuvent-ils compléter le financement ?</h2>
+  <p>Un prêt aidé peut compléter le montage sous réserve d’éligibilité. Il reste remboursable et ne doit pas être confondu avec des fonds personnels. Le PTZ finance une partie d’une opération éligible et complète un autre prêt : il ne finance pas seul l’acquisition, selon le <a href='https://www.economie.gouv.fr/particuliers/gerer-mon-argent/emprunter-et-sassurer/pret-taux-zero-ptz-tout-ce-quil-faut-savoir'>guide officiel du PTZ</a>.</p>
+  <p>Consultez les <a href='/blog/conditions-ptz/'>conditions du PTZ</a>, puis faites confirmer l’éligibilité, le cumul et les échéances. Séparez dans le plan les fonds personnels, les prêts complémentaires et le prêt principal.</p>
+  <p class='notice'>Le saviez-vous ? Un prêt complémentaire peut réduire le prêt principal sans réduire d’autant votre dette totale. Il ne faut pas le présenter comme de l’épargne personnelle.</p>
+
+  <h2>Comment préparer un dossier de prêt immobilier sans apport ?</h2>
+  <ol>
+    <li>Chiffrez l’opération complète : prix, frais et travaux justifiés, sans doublons.</li>
+    <li>Expliquez l’absence d’apport ou le souhait de conserver une réserve, avec les montants disponibles.</li>
+    <li>Regroupez les justificatifs de revenus, comptes, crédits, épargne et projet. Suivez la liste des <a href='/blog/documents-pret-immobilier/'>documents pour un prêt immobilier</a>.</li>
+    <li>Vérifiez avec le notaire et le prêteur les dates de paiement et les éventuelles avances nécessaires.</li>
+    <li>Comparez les propositions écrites, pas seulement la mensualité : durée, frais, assurance, garanties et coût total.</li>
+  </ol>
+  <p>Les informations transmises doivent être exactes et complètes. La banque vous indique celles dont elle a besoin pour apprécier votre solvabilité.</p>
+
+  <h2>Que faire si le financement est refusé ?</h2>
+  <p>Vous pouvez réexaminer le prix cible, reporter des travaux non indispensables, constituer une épargne ou vérifier les prêts complémentaires compatibles avec le projet. Une nouvelle étude peut être demandée avec des hypothèses différentes, sans garantie d’accord.</p>
+  <p>Évitez de souscrire un crédit à la consommation uniquement pour faire passer l’argent emprunté pour un apport : cette somme reste une dette à déclarer. Si un avant-contrat est signé, contactez rapidement le notaire pour vérifier les démarches et délais applicables à votre situation.</p>
+
+  <h2>Questions fréquentes</h2>
+  <h3>Peut-on acheter sans apport quand on est primo-accédant ?</h3>
+  <p>Oui, vous pouvez solliciter une étude. La décision dépend du dossier et du prêteur. Un PTZ peut compléter un projet éligible, sans garantir l’accord bancaire.</p>
+  <h3>Un CDI suffit-il pour emprunter sans apport ?</h3>
+  <p>Non. La banque examine les charges, les revenus, les crédits et la situation financière globale. Le contrat de travail ne remplace pas cette analyse.</p>
+  <h3>Les frais de notaire peuvent-ils être financés ?</h3>
+  <p>Certains financements les intègrent. Faites-le confirmer : un crédit couvrant seulement le prix du bien ne les prend pas nécessairement en charge.</p>
+  <h3>Quelle différence entre un prêt à 100 % et à 110 % ?</h3>
+  <p>Avec le prix du bien comme référence, 100 % couvre ce prix. L’expression « 110 % » désigne couramment un financement incluant aussi les frais. Le ratio réel dépend du budget.</p>
+  <h3>Peut-on conserver son épargne et demander un prêt sans apport ?</h3>
+  <p>Vous pouvez le demander. La banque peut toutefois exiger la mobilisation d’une partie de vos fonds pour accepter le financement.</p>
+  <h3>Le PTZ constitue-t-il un apport personnel ?</h3>
+  <p>Il reste un prêt remboursable, pas de l’épargne. Il apparaît séparément dans le plan de financement, même si certains professionnels emploient une autre terminologie de présentation.</p>
+  <h3>Peut-on financer un investissement locatif sans apport ?</h3>
+  <p>Vous pouvez demander une étude. La décision dépend du projet et de la solvabilité ; des loyers prévisionnels ne garantissent pas un accord.</p>
+  <h3>Un courtier garantit-il l’obtention du crédit ?</h3>
+  <p>Non. Il peut accompagner le dossier, mais le prêteur reste responsable de l’évaluation et de la décision.</p>
+
+  <h2>Préparer un budget complet avant de consulter les banques</h2>
+  <p>Identifiez les dépenses et la somme à emprunter, puis faites vérifier la faisabilité du remboursement, les garanties et les montants restant à votre charge. Cette base permet de <a href='/blog/pret-immobilier/'>préparer votre projet de prêt immobilier</a> sans vous limiter à la mention « 100 % » ou « 110 % ».</p>
+  <h2>Sources et méthode</h2>
+  <ul>
+    <li><a href='https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/credit-immobilier-lisez-attentivement-les-documents-remis'>DGCCRF : documents et évaluation de solvabilité</a>.</li>
+    <li><a href='https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers'>HCSF : conditions d’octroi des crédits immobiliers</a>.</li>
+    <li><a href='https://www.service-public.gouv.fr/particuliers/vosdroits/F16123'>Service-Public : obtenir un crédit immobilier</a>.</li>
+    <li><a href='https://www.service-public.gouv.fr/particuliers/vosdroits/F34997'>Service-Public : caution bancaire</a> et <a href='https://www.service-public.gouv.fr/particuliers/vosdroits/F789'>hypothèque conventionnelle</a>.</li>
+    <li><a href='https://www.service-public.gouv.fr/particuliers/vosdroits/F1671'>Service-Public : assurance emprunteur</a>.</li>
+    <li><a href='https://www.economie.gouv.fr/particuliers/gerer-mon-argent/emprunter-et-sassurer/pret-taux-zero-ptz-tout-ce-quil-faut-savoir'>Ministère de l’Économie : PTZ</a>.</li>
+  </ul>
+  <p>Les pages bancaires et de courtage citées illustrent les pratiques commerciales, sans prouver une acceptation individuelle. Les exemples sont calculés à partir d’hypothèses fictives, sans barème de taux. Le widget arrondit les saisies au centime et ne calcule pas de mensualité.</p>
+  <h2>Journal des mises à jour</h2>
+  <p>2 janvier 2027 : création du guide, exemple de financement, widget de budget, illustration originale, liens et FAQ.</p>
+</ArticleLayout>
+
+<script>
+  function calculate(v: Record<string, number>) {
+    const keys = ['price','acquisition','guarantee','bank','broker','agency','works','funds','otherLoans','extraFunds'];
+    for (const k of keys) if (!Number.isFinite(v[k]) || v[k] < 0 || v[k] > 100000000) throw Error('Montant invalide');
+    if (v.price < 1) throw Error('Prix invalide');
+    const c = Object.fromEntries(keys.map(k => [k, Math.round(v[k] * 100)])) as Record<string, number>;
+    const extras = c.acquisition + c.guarantee + c.bank + c.broker + c.agency + c.works;
+    const total = c.price + extras, debt = total - c.funds, main = debt - c.otherLoans;
+    if (debt < 0 || main < 0 || c.extraFunds > main) throw Error('Financement incohérent');
+    return { total: total / 100, extras: extras / 100, debt: debt / 100, main: main / 100, ratio: debt / c.price, comparedDebt: (debt - c.extraFunds) / 100, comparedMain: (main - c.extraFunds) / 100 };
+  }
+  class SansApportWidget extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready === 'true') return;
+      this.dataset.ready = 'true';
+      const form = this.querySelector<HTMLFormElement>('form')!;
+      const results = this.querySelector<HTMLElement>('[data-results]')!;
+      const error = this.querySelector<HTMLElement>('[data-error]')!;
+      const live = this.querySelector<HTMLElement>('[data-live]')!;
+      const inputs = Array.from(form.querySelectorAll<HTMLInputElement>('input'));
+      const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const percent = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 2 });
+      const set = (key: string, value: string) => {
+        const node = this.querySelector<HTMLElement>(`[data-value="${key}"]`);
+        if (node) node.textContent = value;
+      };
+      const fail = (message: string) => { results.hidden = true; live.textContent = ''; error.textContent = message; error.hidden = false; };
+      const render = (announce = false) => {
+        inputs.forEach(input => input.removeAttribute('aria-invalid'));
+        const invalid = inputs.find(input => !input.validity.valid);
+        if (invalid) {
+          invalid.setAttribute('aria-invalid', 'true');
+          fail('Renseignez tous les montants avec des valeurs valides, positives ou nulles. Le prix doit être au moins égal à 1 €.');
+          return;
+        }
+        const values = Object.fromEntries(inputs.map(input => [input.name, input.valueAsNumber])) as Record<string, number>;
+        try {
+          const r = calculate(values);
+          set('total', euro.format(r.total)); set('extras', euro.format(r.extras));
+          set('debt', euro.format(r.debt)); set('main', euro.format(r.main)); set('ratio', percent.format(r.ratio));
+          const funds = (Math.round(values.funds * 100) + Math.round(values.extraFunds * 100)) / 100;
+          set('comparison', `Avec ${euro.format(funds)} de fonds personnels au total, le besoin de prêts passe à ${euro.format(r.comparedDebt)}, dont ${euro.format(r.comparedMain)} de prêt principal. La baisse du capital demandé n’est pas une économie d’intérêts.`);
+          error.hidden = true; error.textContent = ''; results.hidden = false;
+          if (announce) live.textContent = `Calcul terminé. Budget : ${euro.format(r.total)}. Besoin total de prêts : ${euro.format(r.debt)}.`;
+        } catch {
+          fail('Financement incohérent : les fonds personnels ne doivent pas dépasser le budget ; les prêts complémentaires ne doivent pas dépasser le besoin total ; l’apport supplémentaire ne doit pas dépasser le prêt principal restant.');
+        }
+      };
+      form.addEventListener('submit', event => { event.preventDefault(); render(true); });
+      form.addEventListener('input', () => { results.hidden = true; error.hidden = true; live.textContent = ''; });
+      form.addEventListener('reset', () => window.setTimeout(() => render(true), 0));
+      render();
+    }
+  }
+  if (!customElements.get('sans-apport-widget')) customElements.define('sans-apport-widget', SansApportWidget);
+</script>
+
+<style is:global>
+  .sa-figure { margin: 28px 0; }
+  .sa-figure svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .sa-figure figcaption { margin-top: 10px; font-size: .82rem; line-height: 1.6; color: var(--muted, #43525f); }
+  .sa-widget { display: block; margin: 28px 0; padding: 24px; border: 1px solid var(--border, #dce3e3); border-radius: var(--radius, 18px); background: var(--mist, #f1f3f3); color: var(--navy, #1e2424); }
+  .sa-widget *, .sa-widget *::before, .sa-widget *::after { box-sizing: border-box; }
+  .sa-widget [hidden] { display: none !important; }
+  .sa-widget fieldset { min-width: 0; padding: 0; margin: 20px 0; border: 0; }
+  .sa-widget legend { margin-bottom: 14px; font-weight: 700; }
+  .sa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .sa-field { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+  .sa-field span { font-weight: 700; }
+  .sa-field small { font-size: .8rem; line-height: 1.5; }
+  .sa-field input { width: 100%; min-height: 46px; padding: 10px; border: 1px solid var(--line, #c8d2d2); border-radius: 8px; background: var(--paper, #fff); color: inherit; font: inherit; }
+  .sa-field input[aria-invalid='true'] { border-color: #9c2f28; }
+  .sa-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sa-actions button { min-height: 46px; padding: 10px 16px; border: 1px solid var(--line, #c8d2d2); border-radius: 8px; background: var(--paper, #fff); color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  .sa-actions button[type='submit'] { background: var(--navy, #0c4023); color: #fff; }
+  .sa-widget :is(input, button, summary, a):focus-visible { outline: 3px solid var(--blue, #0c4023); outline-offset: 3px; }
+  .sa-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .sa-cards > div { padding: 16px; border-radius: 12px; background: var(--paper, #fff); }
+  .sa-cards h4 { margin: 0 0 10px; font-size: .85rem; }
+  .sa-cards p { margin: 0; font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 800; overflow-wrap: anywhere; }
+  .sa-breakdown { margin: 16px 0; }
+  .sa-breakdown > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border, #dce3e3); }
+  .sa-breakdown dd { margin: 0; text-align: right; font-weight: 700; }
+  .sa-error { padding: 16px; border-radius: 8px; background: #fceae7; color: #7e211b; }
+  .sa-widget [data-live]:empty { display: none; }
+  .sa-widget details { margin-top: 20px; }
+  .sa-widget summary { cursor: pointer; font-weight: 700; }
+  .sa-small { font-size: .8rem; }
+  @media (max-width: 700px) { .sa-widget { padding: 18px 14px; } .sa-grid, .sa-cards { grid-template-columns: 1fr; } .sa-breakdown > div { flex-direction: column; gap: 4px; } .sa-breakdown dd { text-align: left; } .sa-actions button { width: 100%; } }
+</style>

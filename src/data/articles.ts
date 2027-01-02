@@ -9,6 +9,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: 'Prêt immobilier sans apport : conditions, frais et simulation',
+    seoTitle: 'Prêt immobilier sans apport : conditions et simulation',
+    href: '/blog/pret-immobilier-sans-apport/',
+    category: 'Financement',
+    description: 'Prêt immobilier sans apport : conditions, financement à 100 % ou 110 %, frais, garanties et simulation du budget. Préparez votre dossier sans promesse d’accord.',
+    date: '2027-01-02',
+  },
+  {
     title: 'TAEG prêt immobilier : définition, calcul et comparaison',
     seoTitle: 'TAEG prêt immobilier : définition, calcul et comparaison',
     href: '/blog/taeg-pret-immobilier/',
